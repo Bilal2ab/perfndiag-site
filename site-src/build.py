@@ -12,7 +12,7 @@ PHONE_DISPLAY = "07 76 71 25 95"
 PHONE_INTL = "+33776712595"
 WHATSAPP = "33776712595"
 EMAIL = "contact@perfdiag-ajaccio.com"
-STREET = ""                                      # adresse précise de l'atelier (à fournir)
+STREET = ""                                      # pas de local : activité mobile
 POSTCODE = "20000"
 HOURS_TXT = "Lundi au samedi : 9h00 - 12h00 / 14h00 - 18h30"
 HOURS_LD = ["Mo-Sa 09:00-12:00", "Mo-Sa 14:00-18:30"]
@@ -68,11 +68,10 @@ BUSINESS = {
  "name":"Perf&Diag","url":SITE_URL+"/","telephone":PHONE_INTL,"email":EMAIL,
  "image":SITE_URL+"/og.png","logo":SITE_URL+"/img/logo-perfdiag.webp",
  "description":"Reprogrammation moteur, solutions AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés de voiture à Ajaccio et en Corse-du-Sud.",
- "address":{"@type":"PostalAddress","streetAddress":STREET or "Ajaccio","addressLocality":"Ajaccio","postalCode":POSTCODE,"addressRegion":"Corse-du-Sud","addressCountry":"FR"},
- "geo":{"@type":"GeoCoordinates","latitude":41.9192,"longitude":8.7386},
+ "address":{"@type":"PostalAddress","addressLocality":"Ajaccio","addressRegion":"Corse-du-Sud","addressCountry":"FR"},
  "openingHours":HOURS_LD,
  "areaServed":[{"@type":"City","name":c} for c in CITIES]+[{"@type":"AdministrativeArea","name":"Corse-du-Sud"}],
- "hasMap":MAPS,"priceRange":"€€",
+ "priceRange":"€€",
  "makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":n,"areaServed":"Corse-du-Sud"}} for n in [
    "Reprogrammation moteur","Solution AdBlue","Solution FAP","Solution EGR","Diagnostic électronique automobile",
    "Clonage et programmation de calculateurs","Réparation de calculateur airbag après choc","Codage et télécodage","Double de clé et antidémarrage"]],
@@ -94,7 +93,7 @@ def head(page, title, desc, lds=()):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{html.escape(title)}</title>
-<meta name="claude:search" content="Site vitrine d'un atelier automobile à Ajaccio : reprogrammation moteur, solutions AdBlue, FAP et EGR, diagnostic électronique, calculateurs et clés. Grand titre futuriste sur fond noir avec un sélecteur de véhicule marque, modèle, année, énergie, puis formulaire de devis. Style noir et rouge, typographie large type sport automobile.">
+<meta name="claude:search" content="Site vitrine d'un spécialiste automobile mobile à Ajaccio : reprogrammation moteur, solutions AdBlue, FAP et EGR, diagnostic électronique, calculateurs et clés. Grand titre futuriste sur fond noir avec un sélecteur de véhicule marque, modèle, année, énergie, puis formulaire de devis. Style noir et rouge, typographie large type sport automobile.">
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -115,7 +114,7 @@ def head(page, title, desc, lds=()):
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Perf&amp;Diag, électronique automobile, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a>
 <nav class="main" id="nav" aria-label="Navigation principale">{nav}</nav>
-<a class="chip" href="{MAPS}" rel="noopener">{ico("pin")}Centre : Ajaccio</a>
+<a class="chip" href="{P_CONT}#devis">{ico("pin")}Mobile : Ajaccio · 2A</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{ico("menu")}</button>
 </div></header>
 <main id="contenu">
@@ -129,9 +128,9 @@ def foot():
     soc = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. En atelier ou en déplacement dans toute la Corse-du-Sud.</p></div>
+<div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
 <div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{MAPS}" rel="noopener">{ADDR_TXT}</a></li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
+<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
 </div>
 <div class="legal">© Perf&amp;Diag, Ajaccio · <a href="{P_ML}">Mentions légales et confidentialité</a> · Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</div>
@@ -165,7 +164,7 @@ FAQ_HOME = [
  ("Quelle solution pour un défaut AdBlue à Ajaccio ?","Message « Démarrage impossible dans X km » ? Perf&Diag diagnostique tout le circuit AdBlue (capteurs NOx, pompe, injecteur, réservoir chauffant), répare la pièce en cause et réinitialise le système. N'attendez pas que le compteur arrive à zéro."),
  ("Mon FAP est colmaté, que faire ?","Diagnostic du capteur de pression différentielle, régénération forcée par l'outil de diagnostic, nettoyage du filtre ou remplacement si nécessaire. Le FAP retrouve son fonctionnement normal et le véhicule passe le contrôle technique."),
  ("Peut-on monter un calculateur d'occasion sur ma voiture ?","Oui dans la plupart des cas : on clone les données de votre ancien calculateur (BSI, BCM, ECU, EZS Mercedes…) dans la pièce d'occasion pour qu'elle reconnaisse vos clés et votre véhicule, sans passer par la concession."),
- ("J'ai perdu toutes mes clés, est-ce possible de refaire une clé ?","Oui, pour un grand nombre de modèles : nouvelle clé programmée sur l'antidémarrage, même sans clé d'origine, à l'atelier ou sur place en Corse-du-Sud."),
+ ("J'ai perdu toutes mes clés, est-ce possible de refaire une clé ?","Oui, pour un grand nombre de modèles : nouvelle clé programmée sur l'antidémarrage, même sans clé d'origine, directement sur place en Corse-du-Sud."),
  ("Vous déplacez-vous en Corse-du-Sud ?","Oui : Ajaccio, Porticcio, Propriano, Sartène, Porto-Vecchio et toute la Corse-du-Sud, chez vous ou directement au garage."),
 ]
 
@@ -212,10 +211,10 @@ def page_index():
 
 <section class="band"><div class="wrap grid2">
 <div class="aud rv"><span class="kick">Particuliers</span><h3>Panne, voyant, clé perdue, envie de performance ?</h3>
-<ul class="ticks"><li>Diagnostic précis avant toute réparation</li><li>Solution moins chère que la concession quand c'est possible</li><li>Intervention à l'atelier ou chez vous</li><li>Devis clair avant de commencer</li></ul>
+<ul class="ticks"><li>Diagnostic précis avant toute réparation</li><li>Solution moins chère que la concession quand c'est possible</li><li>Intervention chez vous, au travail ou sur un lieu de rendez-vous</li><li>Devis clair avant de commencer</li></ul>
 <a class="btn p" href="{P_CONT}#devis">Demander un devis</a></div>
 <div class="aud pro rv"><span class="kick">Garages et professionnels</span><h3>Sous-traitez l'électronique et la programmation</h3>
-<ul class="ticks"><li>Diagnostic avancé, codage, programmation</li><li>Déplacement dans votre atelier</li><li>Clonage de calculateurs et clés pour vos clients</li><li>Préparation électronique des véhicules d'occasion</li></ul>
+<ul class="ticks"><li>Diagnostic avancé, codage, programmation</li><li>Intervention directement dans votre garage</li><li>Clonage de calculateurs et clés pour vos clients</li><li>Préparation électronique des véhicules d'occasion</li></ul>
 <a class="btn o" href="{P_PRO}">Espace Pros</a></div>
 </div></section>
 
@@ -224,15 +223,14 @@ def page_index():
 <div class="steps" style="margin-top:40px">
 <div class="step rv"><h3>Contact</h3><p>Téléphone, WhatsApp ou formulaire, avec la plaque ou le modèle du véhicule et le problème.</p></div>
 <div class="step rv"><h3>Premier avis</h3><p>Je vous dis ce qui est faisable, comment, et à quel prix.</p></div>
-<div class="step rv"><h3>Intervention</h3><p>À l'atelier d'Ajaccio ou sur place en Corse-du-Sud, avec le matériel adapté à la marque.</p></div>
+<div class="step rv"><h3>Intervention</h3><p>Je me déplace jusqu'au véhicule, à Ajaccio ou en Corse-du-Sud, avec le matériel adapté à la marque.</p></div>
 <div class="step rv"><h3>Contrôle final</h3><p>Essai, effacement des défauts et explications sur ce qui a été fait.</p></div>
 </div></div></section>
 
 <section class="band"><div class="wrap">
 <span class="kick">Zone d'intervention</span><h2>Ajaccio et toute la <em>Corse-du-Sud</em></h2><hr class="rule">
-<p class="lead">Atelier à Ajaccio, déplacements dans tout le 2A pour les particuliers et les garages.</p>
+<p class="lead">Intervention mobile : je me déplace dans tout le 2A, chez les particuliers comme dans les garages.</p>
 <ul class="cities">{"".join(f"<li>{c}</li>" for c in CITIES)}</ul>
-<p style="margin-top:28px"><a class="btn o" href="{MAPS}" rel="noopener">{ico("pin")}Voir sur Google Maps</a></p>
 </div></section>
 
 <section class="band alt"><div class="wrap" style="max-width:900px">
@@ -299,9 +297,9 @@ def page_elec():
     brands = ["Peugeot","Citroën","DS","Renault","Dacia","Fiat","Jeep","Alfa Romeo","Mercedes","BMW","Mini","Volkswagen","Audi","Seat","Skoda","Ford","Opel","Toyota","Nissan","Kia","Hyundai","Volvo","Land Rover"]
     faq = [("Pouvez-vous monter un calculateur d'occasion sur ma voiture ?","Oui dans la plupart des cas. On lit les données de votre ancien calculateur et on les écrit dans la pièce d'occasion, qui devient compatible avec vos clés et votre véhicule."),
            ("Pouvez-vous activer des options sur ma voiture ?","Oui, quand l'équipement est présent sur le véhicule : affichages, fonctions de confort, éclairage, aides à la conduite. Le codage se fait sur place, sans passage en concession."),
-           ("Faites-vous les doubles de clé à Ajaccio ?","Oui : double de clé, clé de secours et perte totale de clés, à l'atelier ou sur place en Corse-du-Sud. Prévoyez la carte grise et une pièce d'identité.")]
+           ("Faites-vous les doubles de clé à Ajaccio ?","Oui : double de clé, clé de secours et perte totale de clés, sur place en Corse-du-Sud. Prévoyez la carte grise et une pièce d'identité.")]
     return head(P_ELEC,"Diagnostic électronique, calculateurs, codage et clés à Ajaccio | Perf&Diag",
-       "Diagnostic électronique toutes marques à Ajaccio : clonage de calculateurs BSI, BCM, ECU, EZS, réparation calculateur airbag, codage et télécodage, activation d'options, double de clé et antidémarrage. Atelier et déplacement en Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ELEC,"Électronique")]) + page_hero(
+       "Diagnostic électronique toutes marques à Ajaccio : clonage de calculateurs BSI, BCM, ECU, EZS, réparation calculateur airbag, codage et télécodage, activation d'options, double de clé et antidémarrage. Intervention mobile en Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ELEC,"Électronique")]) + page_hero(
        P_ELEC,"Électronique","Ingénierie et systèmes embarqués","Expertise <em>électronique</em> automobile",
        "Diagnostic constructeur, calculateurs, codage et clés : tout ce qui touche à l'électronique de votre véhicule, toutes marques, à Ajaccio et en Corse-du-Sud.") + f'''
 <section class="band"><div class="wrap"><div class="grid2">{cards}</div></div></section>
@@ -322,7 +320,7 @@ def page_pro():
 <section class="band alt"><div class="wrap">{head_c("Pour qui ?","Les pros de l'<em>auto</em> en Corse-du-Sud")}
 <div class="grid2" style="margin-top:40px">{"".join(f'<div class="aud rv"><h3>{t}</h3><p style="color:var(--mute);margin:0">{d}</p></div>' for t,d in who)}</div></div></section>
 <section class="band"><div class="wrap">{head_c("Le partenariat","Comment ça <em>marche</em>")}
-<div class="steps" style="margin-top:40px"><div class="step rv"><h3>Premier contact</h3><p>On fait connaissance et on voit vos besoins habituels.</p></div><div class="step rv"><h3>Le dossier</h3><p>Plaque, symptômes et codes défauts par WhatsApp.</p></div><div class="step rv"><h3>Intervention</h3><p>Chez vous ou à l'atelier, au créneau convenu.</p></div><div class="step rv"><h3>Facture pro</h3><p>À votre nom, avec des tarifs partenaires.</p></div></div></div></section>
+<div class="steps" style="margin-top:40px"><div class="step rv"><h3>Premier contact</h3><p>On fait connaissance et on voit vos besoins habituels.</p></div><div class="step rv"><h3>Le dossier</h3><p>Plaque, symptômes et codes défauts par WhatsApp.</p></div><div class="step rv"><h3>Intervention</h3><p>Dans votre garage, au créneau convenu.</p></div><div class="step rv"><h3>Facture pro</h3><p>À votre nom, avec des tarifs partenaires.</p></div></div></div></section>
 {cta("Travaillons ensemble","Un appel suffit pour mettre en place un partenariat avec votre garage.")}
 ''' + foot()
 
@@ -352,13 +350,13 @@ def page_contact():
 <img class="clogo" src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag" loading="lazy">
 <p style="color:var(--mute);margin-top:12px">Votre centre technique de confiance en Corse.</p>
 <ul class="cinfo">
-<li>{ico("pin")}<p style="margin:0"><b><a href="{MAPS}" rel="noopener">Zone d'activité d'Ajaccio</a></b><span>{ADDR_TXT}</span></p></li>
+<li>{ico("pin")}<p style="margin:0"><b>Intervention mobile</b><span>Ajaccio et toute la Corse-du-Sud, à domicile ou sur rendez-vous</span></p></li>
 <li>{ico("clock")}<p style="margin:0">{HOURS_TXT}<span>Sur rendez-vous uniquement</span></p></li>
 <li>{ico("mail")}<p style="margin:0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></li>
 <li>{ico("phone")}<p style="margin:0"><a href="{TEL}">{PHONE_DISPLAY}</a><span>Appel ou <a href="{WA}" rel="noopener" style="color:var(--red2)">WhatsApp</a></span></p></li>
 <li>{ico("chip")}<p style="margin:0"><a href="{INSTAGRAM}" rel="noopener">@perfndiag</a><span>Instagram et TikTok, contact en message privé</span></p></li>
 </ul>
-<p class="foot">{ico("shield")}Interventions à l'atelier ou en déplacement dans toute la Corse-du-Sud.</p>
+<p class="foot">{ico("shield")}Je me déplace jusqu'à votre véhicule dans toute la Corse-du-Sud.</p>
 </div>
 <div>
 <h1 style="font-size:clamp(24px,3vw,34px)">Demande de devis / RDV</h1>
@@ -384,7 +382,7 @@ def page_contact():
 def page_ml():
     return head(P_ML,"Mentions légales et confidentialité | Perf&Diag Ajaccio","Mentions légales et politique de confidentialité du site Perf&Diag, Ajaccio.") + page_hero(P_ML,"Mentions légales","Informations","Mentions <em>légales</em>","",False) + f'''
 <section class="band"><div class="wrap" style="max-width:820px">
-<h3>Éditeur du site</h3><p>Perf&amp;Diag (forme juridique à compléter)<br>Adresse : {ADDR_TXT}<br>SIRET : à compléter<br>Téléphone : {PHONE_DISPLAY} · E-mail : {EMAIL}<br>Directeur de la publication : à compléter</p>
+<h3>Éditeur du site</h3><p>Perf&amp;Diag (forme juridique à compléter)<br>Activité mobile, Ajaccio (Corse-du-Sud)<br>SIRET : à compléter<br>Téléphone : {PHONE_DISPLAY} · E-mail : {EMAIL}<br>Directeur de la publication : à compléter</p>
 <h3>Hébergement</h3><p>Hébergeur : à compléter (nom, adresse, téléphone).</p>
 <h3 id="donnees">Données personnelles</h3><p>Le site n'enregistre aucune donnée sur un serveur et n'utilise aucun cookie publicitaire. Les informations du formulaire (nom, téléphone, véhicule) vous sont présentées pour être envoyées par WhatsApp ou e-mail : elles servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues. Vous pouvez demander leur suppression à {EMAIL}.</p>
 <h3>Propriété intellectuelle</h3><p>Les textes et photos de ce site appartiennent à Perf&amp;Diag. Les marques automobiles citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</p>
@@ -392,10 +390,13 @@ def page_ml():
 ''' + foot()
 
 PAGES = {P_HOME:page_index,P_PERF:page_perf,P_ANTI:page_anti,P_ELEC:page_elec,P_PRO:page_pro,P_REAL:page_real,P_CONT:page_contact,P_ML:page_ml}
+# Pages modifiées à la main par Bilal : ne plus les régénérer
+MANUAL = {P_HOME, P_ANTI}
 PRIO = {P_HOME:"1.0",P_PERF:"0.9",P_ANTI:"0.9",P_ELEC:"0.9",P_PRO:"0.7",P_REAL:"0.6",P_CONT:"0.8",P_ML:"0.2"}
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
+        if name in MANUAL: continue
         with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh: fh.write(fn())
     with open(os.path.join(OUT,"robots.txt"),"w") as fh:
         fh.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
