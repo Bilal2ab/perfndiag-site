@@ -173,10 +173,10 @@ def page_index():
       "Perf&Diag, centre technique automobile à Ajaccio : reprogrammation moteur, solution AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés. Corse-du-Sud.",[faq_ld(FAQ_HOME)])
     pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément, fichier d'origine sauvegardé."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
-               (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage, autoradio et options."),
+               (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage et télécodage, activation d'options."),
                (P_ELEC+"#cles","key","Clés et antidémarrage","Double de clé, perte totale, télécommandes et dépannage antidémarrage.")]
     cards = "".join(f'<a class="card rv" href="{u}"><div class="ico">{ico(i)}</div><h3>{t}</h3><p>{d}</p><span class="more">Découvrir →</span></a>' for u,i,t,d in pillars)
-    symp = [(P_ANTI+"#adblue","drop","Défaut AdBlue","« Démarrage impossible dans X km »"),(P_ANTI+"#fap","cloud","FAP colmaté","Perte de puissance, régénérations ratées"),(P_ELEC,"warn","Voyant moteur allumé","Mode dégradé, voyant airbag, ABS, ESP"),(P_ELEC+"#calculateurs","bolt","Ne démarre plus","Antidémarrage, BSI, calculateur HS"),(P_ELEC+"#cles","key","Clé perdue ou HS","Double, perte totale, télécommande"),(P_ELEC+"#codage","radio","Autoradio bloqué","Demande de code, bip antivol")]
+    symp = [(P_ANTI+"#adblue","drop","Défaut AdBlue","« Démarrage impossible dans X km »"),(P_ANTI+"#fap","cloud","FAP colmaté","Perte de puissance, régénérations ratées"),(P_ELEC,"warn","Voyant moteur allumé","Mode dégradé, voyant airbag, ABS, ESP"),(P_ELEC+"#calculateurs","bolt","Ne démarre plus","Antidémarrage, BSI, calculateur HS"),(P_ELEC+"#cles","key","Clé perdue ou HS","Double, perte totale, télécommande"),(P_ELEC+"#codage","code","Pièce remplacée à coder","Codage, adaptation, apprentissage")]
     sy = "".join(f'<a href="{u}">{ico(i)}<p style="margin:0"><b>{t}</b><span>{d}</span></p></a>' for u,i,t,d in symp)
     return h + f'''
 <section class="hero">{CAR_SVG}<div class="wrap">
@@ -289,16 +289,16 @@ def page_elec():
     blocks = [("diagnostic","diag","Diagnostic constructeur avancé","Lecture, interprétation en temps réel et effacement des codes défauts avec des outils de diagnostic équivalents aux outils constructeurs. Véhicules récents sécurisés inclus (Fiat, Jeep, Mercedes, Peugeot, Citroën)."),
               ("calculateurs","clone","Clonage et réparation de calculateurs","Votre boîtier électronique (ECU, BSI, BCM, UCH, EZS Mercedes) est défectueux ou a pris l'eau ? On extrait ses données (antidémarrage, kilométrage, codage) pour les transférer dans un boîtier d'occasion sain, sans programmation en concession."),
               ("voyants","warn","Voyants et modes dégradés","Voyants airbag, ABS, ESP ou injection allumés ? Recherche de la panne physique ou logicielle précise (capteur, faisceau, masse, alimentation) pour la régler durablement et sortir le véhicule du mode dégradé."),
-              ("codage","code","Codage, autoradio et options","Appairage d'autoradio d'origine (suppression du bip antivol), activation d'options présentes sur le véhicule, codage d'injecteurs, adaptations et apprentissages après remplacement de pièces."),
+              ("codage","code","Codage et télécodage","Codage et adaptation des composants électroniques après remplacement (injecteurs, boîtiers, capteurs, phares, tableau de bord), activation d'options présentes sur le véhicule (affichages, confort, éclairage), apprentissages et mises à jour de calculateurs. Équipements d'origine comme l'autoradio inclus."),
               ("cles","key","Clés et antidémarrage","Double de clé, perte totale de clés, remplacement de télécommande et de coque, programmation de transpondeurs et cartes de démarrage, dépannage d'antidémarrage."),
               ("batterie","bolt","Pannes électriques","Batterie qui se décharge, consommation parasite, défauts de communication entre calculateurs, problèmes d'éclairage, de lève-vitres ou de verrouillage.")]
     cards = "".join(f'<article class="card rv" id="{a}"><div class="row"><div class="ico">{ico(i)}</div><div><h3>{t}</h3><p>{d}</p></div></div></article>' for a,i,t,d in blocks)
     brands = ["Peugeot","Citroën","DS","Renault","Dacia","Fiat","Jeep","Alfa Romeo","Mercedes","BMW","Mini","Volkswagen","Audi","Seat","Skoda","Ford","Opel","Toyota","Nissan","Kia","Hyundai","Volvo","Land Rover"]
     faq = [("Pouvez-vous monter un calculateur d'occasion sur ma voiture ?","Oui dans la plupart des cas. On lit les données de votre ancien calculateur et on les écrit dans la pièce d'occasion, qui devient compatible avec vos clés et votre véhicule."),
-           ("Mon autoradio demande un code après un changement de batterie.","On récupère le code ou on appaire l'autoradio au véhicule pour supprimer le bip antivol, sur la plupart des marques."),
+           ("Pouvez-vous activer des options sur ma voiture ?","Oui, quand l'équipement est présent sur le véhicule : affichages, fonctions de confort, éclairage, aides à la conduite. Le codage se fait sur place, sans passage en concession."),
            ("Faites-vous les doubles de clé à Ajaccio ?","Oui : double de clé, clé de secours et perte totale de clés, à l'atelier ou sur place en Corse-du-Sud. Prévoyez la carte grise et une pièce d'identité.")]
     return head(P_ELEC,"Diagnostic électronique, calculateurs, codage et clés à Ajaccio | Perf&Diag",
-       "Diagnostic électronique toutes marques à Ajaccio : clonage de calculateurs BSI, BCM, ECU, EZS, codage autoradio et options, double de clé et antidémarrage. Atelier et déplacement en Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ELEC,"Électronique")]) + page_hero(
+       "Diagnostic électronique toutes marques à Ajaccio : clonage de calculateurs BSI, BCM, ECU, EZS, codage et télécodage, activation d'options, double de clé et antidémarrage. Atelier et déplacement en Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ELEC,"Électronique")]) + page_hero(
        P_ELEC,"Électronique","Ingénierie et systèmes embarqués","Expertise <em>électronique</em> automobile",
        "Diagnostic constructeur, calculateurs, codage et clés : tout ce qui touche à l'électronique de votre véhicule, toutes marques, à Ajaccio et en Corse-du-Sud.") + f'''
 <section class="band"><div class="wrap"><div class="grid2">{cards}</div></div></section>
@@ -309,7 +309,7 @@ def page_elec():
 
 def page_pro():
     adv = [("truck","Je viens à votre atelier","Déplacement à Ajaccio et en Corse-du-Sud : le véhicule reste sur votre pont."),("chip","Le matériel que vous n'avez pas","Outils de diagnostic avancés et programmateurs pour les véhicules sécurisés et les calculateurs."),("euro","Vous gardez votre client","Vous facturez votre client, je vous facture la prestation. Aucun contact direct sans votre accord."),("clock","Réactivité","Réponse rapide pour ne pas immobiliser vos véhicules plus longtemps que nécessaire.")]
-    who = [("Garages mécaniques","Pannes électroniques introuvables, codage d'injecteurs, apprentissages, calculateurs à remplacer, reprogrammation."),("Carrossiers","Calibrations et codages après remplacement de pièces, effacement des défauts airbags et capteurs après choc."),("Négociants et vendeurs VO","Préparation électronique avant la vente : défauts, voyants, clés manquantes, autoradio, AdBlue."),("Dépanneurs et loueurs","Doubles de clés, perte totale, véhicules immobilisés par l'antidémarrage.")]
+    who = [("Garages mécaniques","Pannes électroniques introuvables, codage d'injecteurs, apprentissages, calculateurs à remplacer, reprogrammation."),("Carrossiers","Calibrations et codages après remplacement de pièces, effacement des défauts airbags et capteurs après choc."),("Négociants et vendeurs VO","Préparation électronique avant la vente : défauts, voyants, clés manquantes, codages, AdBlue."),("Dépanneurs et loueurs","Doubles de clés, perte totale, véhicules immobilisés par l'antidémarrage.")]
     return head(P_PRO,"Espace Pros : sous-traitance électronique pour garages en Corse-du-Sud | Perf&Diag",
        "Garages, carrossiers, négociants VO en Corse-du-Sud : sous-traitez diagnostic avancé, codage, programmation de calculateurs, clés et AdBlue à Perf&Diag, Ajaccio.",[crumbs_ld(P_PRO,"Espace Pros")]) + page_hero(
        P_PRO,"Espace Pros","Partenariat B2B","Votre partenaire <em>électronique</em>",
@@ -339,7 +339,7 @@ def page_real():
 ''' + foot()
 
 def page_contact():
-    opts = ["Reprogrammation moteur","Solution AdBlue","Solution FAP","Solution EGR","Diagnostic / voyant allumé","Calculateur (clonage, programmation)","Codage / autoradio","Clé / antidémarrage","Partenariat garage / pro","Autre"]
+    opts = ["Reprogrammation moteur","Solution AdBlue","Solution FAP","Solution EGR","Diagnostic / voyant allumé","Calculateur (clonage, programmation)","Codage / activation d'options","Clé / antidémarrage","Partenariat garage / pro","Autre"]
     return head(P_CONT,"Devis et rendez-vous : Perf&Diag Ajaccio | 07 76 71 25 95",
        "Demandez un devis ou un rendez-vous à Perf&Diag, Ajaccio : reprogrammation, AdBlue, FAP, diagnostic, calculateurs, clés. Téléphone, WhatsApp, e-mail. Corse-du-Sud.",[crumbs_ld(P_CONT,"Contact et devis")]) + f'''
 <section class="band" style="padding-top:64px"><div class="wrap">
