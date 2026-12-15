@@ -112,7 +112,7 @@ def head(page, title, desc, lds=()):
 <body data-wa="{WHATSAPP}" data-mail="{EMAIL}">
 <a class="sr" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Perf&amp;Diag, électronique automobile, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a>
+<a class="logo" href="index.html" aria-label="Perf&amp;Diag, électronique automobile, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a>
 <nav class="main" id="nav" aria-label="Navigation principale">{nav}</nav>
 <a class="chip" href="{P_CONT}#devis">{ico("pin")}Mobile : Ajaccio · 2A</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{ico("menu")}</button>
@@ -128,7 +128,7 @@ def foot():
     soc = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
-<div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
+<div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
 <div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
