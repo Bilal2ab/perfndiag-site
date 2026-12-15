@@ -275,26 +275,12 @@ def page_anti():
        "Diagnostic complet du circuit AdBlue, contrôle des capteurs NOx, de la pompe, de l'injecteur et du chauffage, réparation de l'élément en cause et réinitialisation du système. Le compte à rebours disparaît, le véhicule redémarre normalement.")]
     cards = "".join(f'<article class="card rv" id="{a}"><div class="ico">{ico(i)}</div><h3>{t}</h3><span class="sub">({s})</span><p>{p}</p><div class="fix"><b>Notre solution :</b> {sol}</div></article>' for a,i,t,s,p,sol in items)
     faq = [("Mon voyant AdBlue indique « Démarrage impossible dans 500 km », que faire ?","Prenez rendez-vous tout de suite : une fois le compteur à zéro, le véhicule ne redémarre plus. La panne vient souvent d'un capteur NOx, de la pompe ou de l'injecteur AdBlue, que Perf&Diag diagnostique et répare à Ajaccio."),
-           ("Faut-il remplacer le FAP quand il est colmaté ?","Pas forcément. Souvent, une régénération forcée ou un nettoyage suffit, après avoir trouvé pourquoi il s'est encrassé (capteur, injecteur, EGR, type de trajets)."),
-           ("Faites-vous la suppression FAP à Ajaccio ?","Non. La suppression du FAP (défapage) est interdite par l'article L318-3 du code de la route, avec une amende jusqu'à 7 500 €. Elle entraîne aussi un refus au contrôle technique. Perf&Diag propose à la place le diagnostic, la régénération et le nettoyage du FAP."),
-           ("Faites-vous la suppression EGR ?","Non, la désactivation de la vanne EGR est interdite comme celle du FAP. Une vanne EGR encrassée se nettoie ou se remplace, puis on refait son apprentissage : le moteur retrouve sa puissance en restant conforme."),
-           ("Faites-vous la suppression AdBlue ?","Non. Désactiver l'AdBlue est interdit et peut être détecté au contrôle technique et lors des contrôles routiers. Le compte à rebours « démarrage impossible » se règle en réparant la pièce en cause : capteur NOx, pompe, injecteur ou réservoir.")]
-    return head(P_ANTI,"Solution AdBlue, FAP et EGR à Ajaccio : réparer plutôt que supprimer | Perf&Diag",
-       "Solution AdBlue, FAP et EGR à Ajaccio. Suppression FAP, EGR ou AdBlue : ce que dit la loi et la solution durable. Diagnostic, nettoyage, réparation, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ANTI,"Solutions antipollution")]) + page_hero(
+           ("Faut-il remplacer le FAP quand il est colmaté ?","Pas forcément. Souvent, une régénération forcée ou un nettoyage suffit, après avoir trouvé pourquoi il s'est encrassé (capteur, injecteur, EGR, type de trajets).")]
+    return head(P_ANTI,"Solution AdBlue, FAP et EGR à Ajaccio | Perf&Diag",
+       "Solution AdBlue, solution FAP et solution EGR à Ajaccio : diagnostic, nettoyage, réparation et réinitialisation. Défaut AdBlue, démarrage impossible, FAP colmaté : Perf&Diag, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ANTI,"Solutions antipollution")]) + page_hero(
        P_ANTI,"Antipollution","Solutions techniques avancées","Solutions <em>antipollution</em>",
        "Résolution durable des pannes récurrentes liées aux systèmes antipollution modernes : AdBlue, FAP et EGR, à Ajaccio et en Corse-du-Sud.") + f'''
 <section class="band"><div class="wrap"><div class="grid3">{cards}</div>
-</div></section>
-<section class="band" id="suppression"><div class="wrap grid2" style="align-items:start">
-<div class="rv"><span class="kick">Suppression FAP, EGR, AdBlue</span><h2>Pourquoi on ne <em>supprime</em> pas</h2><hr class="rule">
-<p class="lead">Vous cherchez une suppression FAP, EGR ou AdBlue à Ajaccio ? Beaucoup de conducteurs y pensent après une panne à répétition. Voici ce qu'il faut savoir avant de choisir.</p></div>
-<div class="card rv"><ul class="ticks">
-<li><b>C'est interdit :</b> supprimer ou désactiver un FAP, une vanne EGR ou un système AdBlue est sanctionné par l'article L318-3 du code de la route, jusqu'à 7 500 € d'amende.</li>
-<li><b>Contrôle technique :</b> un véhicule modifié est refusé et part en contre-visite.</li>
-<li><b>Assurance et revente :</b> en cas de sinistre, l'assureur peut refuser de vous couvrir, et le véhicule devient difficile à revendre.</li>
-<li><b>La panne revient souvent :</b> la vraie cause (capteur, injecteur, encrassement) n'est pas traitée.</li>
-</ul>
-<p class="fix"><b>La solution Perf&amp;Diag :</b> trouver la cause de la panne et remettre le système en état. Votre véhicule roule normalement, reste conforme et passe le contrôle technique.</p></div>
 </div></section>
 
 <section class="band alt"><div class="wrap" style="max-width:900px">{head_c("FAQ","AdBlue, FAP, EGR : vos <em>questions</em>")}<div style="margin-top:36px">{faq_html(faq)}</div></div></section>
