@@ -16,4 +16,4 @@ Site vitrine de **Perf&Diag**, diagnostic électronique automobile à Ajaccio (C
 
 ## À compléter
 
-Adresse précise de l'atelier, nom de domaine définitif, réseaux sociaux, SIRET et hébergeur (mentions légales), photos des réalisations.
+Adresse précise de l'atelier, nom de domaine définitif, Facebook éventuel, SIRET et hébergeur (mentions légales), photos des réalisations.
