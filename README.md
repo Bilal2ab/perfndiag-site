@@ -4,7 +4,8 @@ Site vitrine de **Perf&Diag**, diagnostic électronique automobile à Ajaccio (C
 
 ## Organisation
 
-- `site/` : le site prêt à mettre en ligne (HTML + `style.css`, `sitemap.xml`, `robots.txt`). C'est ce dossier qu'on publie chez l'hébergeur.
+- `site/` : le site prêt à mettre en ligne (pages HTML, `style.css`, `main.js`, `sitemap.xml`, `robots.txt`, `_headers`). C'est ce dossier qu'on publie chez l'hébergeur (Netlify ou Cloudflare Pages : dossier de publication = `site`).
+- `site/_headers` : en-têtes de sécurité HTTP (HTTPS forcé, CSP, anti-clickjacking), lus automatiquement par Netlify et Cloudflare Pages.
 - `site-src/build.py` : génère les pages HTML de `site/`. Les infos de contact (téléphone, WhatsApp, e-mail, adresse, domaine, réseaux) sont en haut du fichier.
 
 ## Modifier le site
@@ -15,4 +16,4 @@ Site vitrine de **Perf&Diag**, diagnostic électronique automobile à Ajaccio (C
 
 ## À compléter
 
-Téléphone, e-mail, adresse de l'atelier, nom de domaine, horaires, réseaux sociaux, SIRET (mentions légales), photos des réalisations.
+Adresse précise de l'atelier, nom de domaine définitif, réseaux sociaux, SIRET et hébergeur (mentions légales), photos des réalisations.
