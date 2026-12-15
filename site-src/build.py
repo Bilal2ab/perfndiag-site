@@ -106,14 +106,14 @@ def head(page, title, desc, lds=()):
 <meta name="theme-color" content="#0a0a0c">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,800;1,900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body data-wa="{WHATSAPP}" data-mail="{EMAIL}">
 <a class="sr" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html"><img src="img/logo-texte.webp" width="217" height="60" alt="Perf&amp;Diag, électronique automobile à Ajaccio"></a>
+<a class="logo" href="index.html" aria-label="Perf&amp;Diag, électronique automobile, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a>
 <nav class="main" id="nav" aria-label="Navigation principale">{nav}</nav>
 <a class="chip" href="{MAPS}" rel="noopener">{ico("pin")}Centre : Ajaccio</a>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">{ico("menu")}</button>
@@ -129,7 +129,7 @@ def foot():
     soc = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
-<div><a href="index.html"><img class="flogo" src="img/logo-perfdiag.webp" width="180" height="147" alt="Logo Perf&amp;Diag" loading="lazy"></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. En atelier ou en déplacement dans toute la Corse-du-Sud.</p></div>
+<div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><span class="lk"><span class="lk1">Perf<b>&amp;</b>Diag</span><span class="lk2">Électronique automobile</span></span></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. En atelier ou en déplacement dans toute la Corse-du-Sud.</p></div>
 <div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{MAPS}" rel="noopener">{ADDR_TXT}</a></li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
@@ -180,12 +180,13 @@ def page_index():
     symp = [(P_ANTI+"#adblue","drop","Défaut AdBlue","« Démarrage impossible dans X km »"),(P_ANTI+"#fap","cloud","FAP colmaté","Perte de puissance, régénérations ratées"),(P_ELEC,"warn","Voyant moteur allumé","Mode dégradé, voyant airbag, ABS, ESP"),(P_ELEC+"#calculateurs","bolt","Ne démarre plus","Antidémarrage, BSI, calculateur HS"),(P_ELEC+"#cles","key","Clé perdue ou HS","Double, perte totale, télécommande"),(P_ELEC+"#airbag","shield","Voyant airbag après un choc","Calculateur crash airbag à réparer")]
     sy = "".join(f'<a href="{u}">{ico(i)}<p style="margin:0"><b>{t}</b><span>{d}</span></p></a>' for u,i,t,d in symp)
     return h + f'''
-<section class="hero">{CAR_SVG}<div class="wrap">
-<img class="hlogo" src="img/logo-perfdiag.webp" width="240" height="196" alt="Perf&amp;Diag, électronique automobile">
-<span class="badge">{ico("pin")}Spécialiste électronique et performance à Ajaccio</span>
+<section class="hero"><div class="wrap">
+<div class="hgrid"><div class="htxt">
+<span class="badge">{ico("pin")}Électronique et performance à Ajaccio</span>
 <h1>Libérez le potentiel de votre <em>moteur</em></h1>
 <p class="lead"><b style="color:#fff">Voyant allumé ? Clé perdue ? Perte de puissance ?</b> Perf&amp;Diag a la solution : reprogrammation, antipollution, diagnostic, calculateurs et clés. Matériel de pointe, intervention rapide, devis gratuit.</p>
 <div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" rel="noopener">{ico("wa")}WhatsApp</a></div>
+</div><div class="hart"><img src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></div></div>
 <div class="picker" id="picker" role="group" aria-labelledby="pk-t">
 <h2 id="pk-t">{ico("car")}Sélectionnez votre véhicule</h2>
 <p>Choisissez votre véhicule pour recevoir les prestations possibles et un devis personnalisé.</p>
@@ -349,7 +350,7 @@ def page_contact():
 <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › Rendez-vous</nav>
 <div class="cbox" id="devis">
 <div class="side">
-<img src="img/logo-perfdiag.webp" width="220" height="180" alt="Logo Perf&amp;Diag" style="width:200px;height:auto">
+<img class="clogo" src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag" loading="lazy">
 <p style="color:var(--mute);margin-top:12px">Votre centre technique de confiance en Corse.</p>
 <ul class="cinfo">
 <li>{ico("pin")}<p style="margin:0"><b><a href="{MAPS}" rel="noopener">Zone d'activité d'Ajaccio</a></b><span>{ADDR_TXT}</span></p></li>
