@@ -1,0 +1,95 @@
+{
+"_info": "Format : Marque > Modèle > Version > [motorisation, énergie, ch d'origine, Nm d'origine, gain ch Stage 1, gain Nm Stage 1, prix]. Les 3 dernières valeurs sont à renseigner par Perf&Diag (null = sur devis).",
+"Audi": {
+ "A1": {"2018 - GB": [["25 TFSI (1.0) 95ch","Essence",95,175,null,null,null],["30 TFSI (1.0) 116ch","Essence",116,200,null,null,null]],
+        "2010 - 8X": [["1.6 TDI 90ch","Diesel",90,230,null,null,null],["1.6 TDI 105ch","Diesel",105,250,null,null,null],["1.4 TFSI 122ch","Essence",122,200,null,null,null]]},
+ "A3": {"2020 - 8Y": [["30 TDI (2.0) 116ch","Diesel",116,300,null,null,null],["35 TDI (2.0) 150ch","Diesel",150,360,null,null,null],["35 TFSI (1.5) MHEV 150ch","Essence",150,250,null,null,null]],
+        "2012 - 8V": [["1.6 TDI 110ch","Diesel",110,250,null,null,null],["2.0 TDI 150ch","Diesel",150,340,null,null,null],["1.4 TFSI 125ch","Essence",125,200,null,null,null]]},
+ "A4": {"2015 - B9": [["2.0 TDI 150ch","Diesel",150,320,null,null,null],["2.0 TDI 190ch","Diesel",190,400,null,null,null],["40 TFSI (2.0) 204ch","Essence",204,320,null,null,null]],
+        "2008 - B8": [["2.0 TDI 143ch","Diesel",143,320,null,null,null],["2.0 TDI 177ch","Diesel",177,380,null,null,null]]},
+ "A5": {"2019 - F5-FL": [["35 TDI (2.0) 163ch","Diesel",163,380,null,null,null],["40 TDI (2.0) 204ch","Diesel",204,400,null,null,null],["40 TFSI (2.0) MHEV 204ch","Essence",204,320,null,null,null],["45 TFSI (2.0) MHEV 265ch","Essence",265,370,null,null,null]],
+        "2016 - F5": [["2.0 TDI 150ch","Diesel",150,320,null,null,null],["2.0 TDI 190ch","Diesel",190,400,null,null,null],["2.0 TFSI 252ch","Essence",252,370,null,null,null]]},
+ "Q3": {"2018 - F3": [["35 TDI (2.0) 150ch","Diesel",150,340,null,null,null],["35 TFSI (1.5) 150ch","Essence",150,250,null,null,null]],
+        "2011 - 8U": [["2.0 TDI 140ch","Diesel",140,320,null,null,null],["2.0 TDI 150ch","Diesel",150,340,null,null,null]]},
+ "Q5": {"2017 - FY": [["40 TDI (2.0) 204ch","Diesel",204,400,null,null,null],["2.0 TDI 190ch","Diesel",190,400,null,null,null]]}
+},
+"BMW": {
+ "Série 1": {"2019 - F40": [["116d 116ch","Diesel",116,270,null,null,null],["118d 150ch","Diesel",150,350,null,null,null],["118i 140ch","Essence",140,220,null,null,null]],
+             "2015 - F20 LCI": [["116d 116ch","Diesel",116,270,null,null,null],["118d 150ch","Diesel",150,320,null,null,null],["120d 190ch","Diesel",190,400,null,null,null]]},
+ "Série 3": {"2019 - G20": [["318d 150ch","Diesel",150,320,null,null,null],["320d 190ch","Diesel",190,400,null,null,null],["320i 184ch","Essence",184,300,null,null,null]],
+             "2012 - F30": [["318d 143ch","Diesel",143,320,null,null,null],["320d 184ch","Diesel",184,380,null,null,null],["320d 190ch","Diesel",190,400,null,null,null]]},
+ "X1": {"2015 - F48": [["sDrive18d 150ch","Diesel",150,350,null,null,null],["xDrive20d 190ch","Diesel",190,400,null,null,null]]},
+ "X3": {"2017 - G01": [["xDrive20d 190ch","Diesel",190,400,null,null,null],["xDrive30d 265ch","Diesel",265,620,null,null,null]]}
+},
+"Citroën": {
+ "C3": {"2016 - C3 III": [["1.2 PureTech 82ch","Essence",82,118,null,null,null],["1.2 PureTech 110ch","Essence",110,205,null,null,null],["1.5 BlueHDi 100ch","Diesel",100,250,null,null,null],["1.6 BlueHDi 100ch","Diesel",100,254,null,null,null]]},
+ "C3 Aircross": {"2017": [["1.2 PureTech 110ch","Essence",110,205,null,null,null],["1.5 BlueHDi 110ch","Diesel",110,250,null,null,null]]},
+ "C4": {"2020 - C4 III": [["1.2 PureTech 130ch","Essence",130,230,null,null,null],["1.5 BlueHDi 130ch","Diesel",130,300,null,null,null]]},
+ "Berlingo": {"2018 - K9": [["1.5 BlueHDi 100ch","Diesel",100,250,null,null,null],["1.5 BlueHDi 130ch","Diesel",130,300,null,null,null]],
+              "2008 - B9": [["1.6 HDi 90ch","Diesel",90,215,null,null,null],["1.6 BlueHDi 100ch","Diesel",100,254,null,null,null]]},
+ "Jumpy": {"2016": [["2.0 BlueHDi 120ch","Diesel",120,340,null,null,null],["2.0 BlueHDi 150ch","Diesel",150,370,null,null,null]]},
+ "Jumper": {"2014": [["2.0 BlueHDi 130ch","Diesel",130,320,null,null,null],["2.2 BlueHDi 140ch","Diesel",140,340,null,null,null]]}
+},
+"Dacia": {
+ "Sandero": {"2021 - III": [["1.0 TCe 90ch","Essence",90,160,null,null,null],["1.0 TCe 100ch ECO-G","GPL",100,170,null,null,null]],
+             "2013 - II": [["1.5 dCi 90ch","Diesel",90,220,null,null,null],["0.9 TCe 90ch","Essence",90,140,null,null,null]]},
+ "Duster": {"2018 - II": [["1.5 dCi 110ch","Diesel",110,260,null,null,null],["1.5 Blue dCi 115ch","Diesel",115,260,null,null,null],["1.3 TCe 130ch","Essence",130,240,null,null,null]]}
+},
+"Fiat": {
+ "500": {"2007 - 312": [["1.2 69ch","Essence",69,102,null,null,null],["1.3 Multijet 95ch","Diesel",95,200,null,null,null],["0.9 TwinAir 85ch","Essence",85,145,null,null,null]]},
+ "Panda": {"2012 - 319": [["1.2 69ch","Essence",69,102,null,null,null],["1.3 Multijet 80ch","Diesel",80,190,null,null,null]]},
+ "Ducato": {"2014 - 290": [["2.3 Multijet 130ch","Diesel",130,320,null,null,null],["2.3 Multijet 150ch","Diesel",150,380,null,null,null]]}
+},
+"Ford": {
+ "Fiesta": {"2017 - MK8": [["1.0 EcoBoost 100ch","Essence",100,170,null,null,null],["1.5 TDCi 85ch","Diesel",85,215,null,null,null]]},
+ "Focus": {"2018 - MK4": [["1.0 EcoBoost 125ch","Essence",125,170,null,null,null],["1.5 EcoBlue 120ch","Diesel",120,300,null,null,null]]},
+ "Ranger": {"2016": [["2.2 TDCi 160ch","Diesel",160,385,null,null,null],["3.2 TDCi 200ch","Diesel",200,470,null,null,null]]},
+ "Transit": {"2014": [["2.0 EcoBlue 130ch","Diesel",130,385,null,null,null],["2.2 TDCi 125ch","Diesel",125,350,null,null,null]]}
+},
+"Jeep": {
+ "Renegade": {"2014 - BU": [["1.6 Multijet 120ch","Diesel",120,320,null,null,null],["2.0 Multijet 140ch","Diesel",140,350,null,null,null]]},
+ "Compass": {"2017 - MP": [["1.6 Multijet 120ch","Diesel",120,320,null,null,null],["2.0 Multijet 140ch","Diesel",140,350,null,null,null]]}
+},
+"Mercedes": {
+ "Classe A": {"2018 - W177": [["A 180 d 116ch","Diesel",116,260,null,null,null],["A 200 d 150ch","Diesel",150,320,null,null,null],["A 200 163ch","Essence",163,250,null,null,null]],
+              "2012 - W176": [["A 180 CDI 109ch","Diesel",109,260,null,null,null],["A 200 CDI 136ch","Diesel",136,300,null,null,null]]},
+ "Classe C": {"2014 - W205": [["C 220 d 170ch","Diesel",170,400,null,null,null],["C 200 d 136ch","Diesel",136,300,null,null,null]]},
+ "GLA": {"2014 - X156": [["GLA 200 d 136ch","Diesel",136,300,null,null,null],["GLA 220 d 177ch","Diesel",177,350,null,null,null]]},
+ "Vito": {"2014 - W447": [["114 CDI 136ch","Diesel",136,330,null,null,null],["116 CDI 163ch","Diesel",163,380,null,null,null]]},
+ "Sprinter": {"2018 - W907": [["314 CDI 143ch","Diesel",143,330,null,null,null],["316 CDI 163ch","Diesel",163,360,null,null,null]]}
+},
+"Peugeot": {
+ "208": {"2019 - P21": [["1.2 PureTech 100ch","Essence",100,205,null,null,null],["1.2 PureTech 130ch","Essence",130,230,null,null,null],["1.5 BlueHDi 100ch","Diesel",100,250,null,null,null]],
+         "2012 - A9": [["1.2 PureTech 82ch","Essence",82,118,null,null,null],["1.6 BlueHDi 100ch","Diesel",100,254,null,null,null],["1.6 HDi 92ch","Diesel",92,230,null,null,null]]},
+ "2008": {"2019 - P24": [["1.2 PureTech 130ch","Essence",130,230,null,null,null],["1.5 BlueHDi 130ch","Diesel",130,300,null,null,null]],
+          "2013 - A94": [["1.2 PureTech 110ch","Essence",110,205,null,null,null],["1.6 BlueHDi 100ch","Diesel",100,254,null,null,null]]},
+ "308": {"2013 - T9": [["1.2 PureTech 130ch","Essence",130,230,null,null,null],["1.6 BlueHDi 120ch","Diesel",120,300,null,null,null],["2.0 BlueHDi 150ch","Diesel",150,370,null,null,null]]},
+ "3008": {"2016 - P84": [["1.2 PureTech 130ch","Essence",130,230,null,null,null],["1.5 BlueHDi 130ch","Diesel",130,300,null,null,null],["2.0 BlueHDi 180ch","Diesel",180,400,null,null,null]]},
+ "Partner / Rifter": {"2018 - K9": [["1.5 BlueHDi 100ch","Diesel",100,250,null,null,null],["1.5 BlueHDi 130ch","Diesel",130,300,null,null,null]]},
+ "Expert": {"2016": [["2.0 BlueHDi 120ch","Diesel",120,340,null,null,null],["2.0 BlueHDi 150ch","Diesel",150,370,null,null,null]]},
+ "Boxer": {"2014": [["2.0 BlueHDi 130ch","Diesel",130,320,null,null,null],["2.2 BlueHDi 140ch","Diesel",140,340,null,null,null]]}
+},
+"Renault": {
+ "Clio": {"2019 - V": [["1.0 TCe 90ch","Essence",90,160,null,null,null],["1.5 Blue dCi 85ch","Diesel",85,220,null,null,null],["1.5 Blue dCi 100ch","Diesel",100,260,null,null,null]],
+          "2012 - IV": [["1.5 dCi 75ch","Diesel",75,200,null,null,null],["1.5 dCi 90ch","Diesel",90,220,null,null,null],["0.9 TCe 90ch","Essence",90,140,null,null,null]]},
+ "Captur": {"2019 - II": [["1.3 TCe 130ch","Essence",130,240,null,null,null],["1.5 Blue dCi 115ch","Diesel",115,260,null,null,null]],
+            "2013 - I": [["1.5 dCi 90ch","Diesel",90,220,null,null,null],["1.2 TCe 120ch","Essence",120,190,null,null,null]]},
+ "Mégane": {"2016 - IV": [["1.5 dCi 110ch","Diesel",110,260,null,null,null],["1.3 TCe 140ch","Essence",140,240,null,null,null]]},
+ "Kangoo": {"2008 - II": [["1.5 dCi 90ch","Diesel",90,200,null,null,null],["1.5 dCi 110ch","Diesel",110,240,null,null,null]]},
+ "Trafic": {"2014 - III": [["1.6 dCi 120ch","Diesel",120,320,null,null,null],["2.0 dCi 145ch","Diesel",145,350,null,null,null]]},
+ "Master": {"2019": [["2.3 dCi 135ch","Diesel",135,360,null,null,null],["2.3 dCi 150ch","Diesel",150,385,null,null,null]]}
+},
+"Toyota": {
+ "Yaris": {"2020 - XP210": [["1.5 Hybride 116ch","Hybride",116,null,null,null,null]]},
+ "Hilux": {"2016 - AN120": [["2.4 D-4D 150ch","Diesel",150,400,null,null,null],["2.8 D-4D 204ch","Diesel",204,500,null,null,null]]}
+},
+"Volkswagen": {
+ "Polo": {"2017 - AW": [["1.0 TSI 95ch","Essence",95,175,null,null,null],["1.6 TDI 95ch","Diesel",95,250,null,null,null]]},
+ "Golf": {"2020 - VIII": [["2.0 TDI 115ch","Diesel",115,300,null,null,null],["2.0 TDI 150ch","Diesel",150,360,null,null,null],["1.5 TSI 150ch","Essence",150,250,null,null,null]],
+          "2013 - VII": [["1.6 TDI 110ch","Diesel",110,250,null,null,null],["2.0 TDI 150ch","Diesel",150,340,null,null,null],["1.4 TSI 125ch","Essence",125,200,null,null,null]]},
+ "T-Roc": {"2017": [["1.0 TSI 110ch","Essence",110,200,null,null,null],["2.0 TDI 150ch","Diesel",150,340,null,null,null]]},
+ "Tiguan": {"2016 - II": [["2.0 TDI 150ch","Diesel",150,340,null,null,null],["2.0 TDI 190ch","Diesel",190,400,null,null,null]]},
+ "Transporter": {"2015 - T6": [["2.0 TDI 102ch","Diesel",102,250,null,null,null],["2.0 TDI 150ch","Diesel",150,340,null,null,null]]},
+ "Amarok": {"2010": [["2.0 BiTDI 180ch","Diesel",180,420,null,null,null],["3.0 V6 TDI 204ch","Diesel",204,500,null,null,null]]}
+}
+}

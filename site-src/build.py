@@ -366,7 +366,7 @@ def page_contact():
 <div><label class="flab" for="nom">Nom / prénom *</label><input id="nom" name="nom" autocomplete="name" maxlength="80" required placeholder="Ex : Jean Rossi"></div>
 <div><label class="flab" for="tel">Téléphone *</label><input id="tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="Ex : 06 12 34 56 78"></div>
 <div><label class="flab" for="plaque">Immatriculation</label><input id="plaque" name="plaque" class="plate" placeholder="AA-123-AA" maxlength="12" autocomplete="off"></div>
-<div><label class="flab" for="modele">Marque / modèle / année</label><input id="modele" name="modele" maxlength="80" placeholder="Ex : Golf 7 2.0 TDI 150"></div>
+<div><label class="flab" for="modele">Marque / modèle / année</label><input id="modele" name="modele" maxlength="120" placeholder="Ex : Golf 7 2.0 TDI 150"></div>
 <div class="full"><label class="flab" for="besoin">Prestation souhaitée *</label><select id="besoin" name="besoin">{"".join(f'<option value="{o}">{o}</option>' for o in opts)}</select></div>
 <div class="full"><label class="flab" for="msg">Détails de votre demande</label><textarea id="msg" name="msg" maxlength="600" placeholder="Symptômes, message affiché au tableau de bord, voyant…"></textarea></div>
 <div class="full"><label class="flab" for="lieu">Commune (pour un déplacement)</label><input id="lieu" name="lieu" maxlength="60" placeholder="Ex : Porticcio"></div>
