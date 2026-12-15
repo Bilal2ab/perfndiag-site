@@ -24,7 +24,7 @@
 
   /* sélecteur de véhicule : Marque > Modèle > Version > Motorisation (données : data/vehicules.json) */
   const mk = $('#v-marque');
-  if (mk) {
+  if (mk && $('#v-version') && $('#v-moteur') && $('#v-res')) {
     const md = $('#v-modele'), vs = $('#v-version'), mo = $('#v-moteur'), go = $('#v-go'), res = $('#v-res'), msg = $('#v-msg');
     const opt = (v, t = v) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
     const reset = (sel, txt) => { sel.replaceChildren(opt('', txt)); sel.disabled = true; };
