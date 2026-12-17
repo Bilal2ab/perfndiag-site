@@ -171,7 +171,7 @@ FAQ_HOME = [
 def page_index():
     h = head(P_HOME,"Reprogrammation moteur, AdBlue, diagnostic auto à Ajaccio | Perf&Diag",
       "Perf&Diag, centre technique automobile à Ajaccio : reprogrammation moteur, solution AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés. Corse-du-Sud.",[faq_ld(FAQ_HOME)])
-    pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément, fichier d'origine sauvegardé."),
+    pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
                (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage et télécodage, activation d'options."),
                (P_ELEC+"#cles","key","Clés et antidémarrage","Double de clé, perte totale, télécommandes et dépannage antidémarrage.")]
@@ -247,7 +247,7 @@ def page_perf():
              ("fuel","Agrément et économie","Plus de couple à bas régime, des reprises plus franches et des dépassements plus sûrs. En conduite souple, la consommation peut aussi baisser sur les moteurs diesel (éco-tuning).")]
     cards = "".join(f'<div class="card rv"><div class="ico">{ico(i)}</div><h3>{n}. {t}</h3><p>{d}</p></div>' for n,(i,t,d) in enumerate(steps,1))
     return head(P_PERF,"Reprogrammation moteur à Ajaccio | Perf&Diag",
-       "Reprogrammation moteur Stage 1 sur mesure à Ajaccio : plus de couple et d'agrément, éco-tuning, fichier d'origine sauvegardé. Diesel et essence, toutes marques, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_PERF,"Reprogrammation moteur")]) + page_hero(
+       "Reprogrammation moteur Stage 1 sur mesure à Ajaccio : plus de couple et d'agrément, éco-tuning. Diesel et essence, toutes marques, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_PERF,"Reprogrammation moteur")]) + page_hero(
        P_PERF,"Reprogrammation moteur","Notre expertise moteur","Reprogrammation moteur <em>Stage 1</em> à Ajaccio",
        "La reprogrammation moteur Stage 1 consiste à optimiser le logiciel de votre calculateur (ECU) pour exploiter le vrai potentiel de votre véhicule, en respectant les tolérances du constructeur.") + f'''
 <section class="band"><div class="wrap">{head_c("La méthode","Qu'est-ce que la <em>reprogrammation</em> ?")}<div class="grid3" style="margin-top:44px">{cards}</div></div></section>
