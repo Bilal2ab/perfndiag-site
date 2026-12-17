@@ -22,65 +22,72 @@
     els.forEach(e => io.observe(e));
   } else els.forEach(e => e.classList.add('in'));
 
-  /* sélecteur de véhicule */
-  const CARS = {
-    'Alfa Romeo': ['Giulietta', 'Giulia', 'Stelvio', 'Mito', 'Tonale'],
-    'Audi': ['A1', 'A3', 'A4', 'A5', 'A6', 'Q2', 'Q3', 'Q5', 'Q7'],
-    'BMW': ['Série 1', 'Série 2', 'Série 3', 'Série 4', 'Série 5', 'X1', 'X3', 'X5'],
-    'Citroën': ['C1', 'C3', 'C3 Aircross', 'C4', 'C4 Picasso / SpaceTourer', 'C5 Aircross', 'Berlingo', 'Jumpy', 'Jumper'],
-    'Dacia': ['Sandero', 'Duster', 'Logan', 'Jogger', 'Spring'],
-    'DS': ['DS3', 'DS4', 'DS5', 'DS7'],
-    'Fiat': ['500', '500X', 'Panda', 'Tipo', 'Punto', 'Doblo', 'Ducato'],
-    'Ford': ['Fiesta', 'Focus', 'Kuga', 'Puma', 'Transit', 'Ranger'],
-    'Hyundai': ['i10', 'i20', 'i30', 'Kona', 'Tucson'],
-    'Jeep': ['Renegade', 'Compass', 'Cherokee', 'Wrangler'],
-    'Kia': ['Picanto', 'Rio', 'Ceed', 'Sportage', 'Niro'],
-    'Land Rover': ['Range Rover Evoque', 'Discovery Sport', 'Range Rover Sport', 'Defender'],
-    'Mercedes': ['Classe A', 'Classe B', 'Classe C', 'Classe E', 'CLA', 'GLA', 'GLC', 'Vito', 'Sprinter'],
-    'Mini': ['Cooper', 'Countryman', 'Clubman'],
-    'Nissan': ['Micra', 'Juke', 'Qashqai', 'X-Trail', 'Navara'],
-    'Opel': ['Corsa', 'Astra', 'Mokka', 'Crossland', 'Grandland', 'Vivaro'],
-    'Peugeot': ['108', '208', '2008', '308', '3008', '508', '5008', 'Partner / Rifter', 'Expert', 'Boxer'],
-    'Renault': ['Twingo', 'Clio', 'Captur', 'Mégane', 'Kadjar', 'Scénic', 'Austral', 'Kangoo', 'Trafic', 'Master'],
-    'Seat': ['Ibiza', 'Leon', 'Arona', 'Ateca'],
-    'Skoda': ['Fabia', 'Octavia', 'Superb', 'Kamiq', 'Karoq', 'Kodiaq'],
-    'Suzuki': ['Swift', 'Vitara', 'Jimny', 'Ignis'],
-    'Toyota': ['Aygo', 'Yaris', 'Corolla', 'C-HR', 'RAV4', 'Hilux'],
-    'Volkswagen': ['Polo', 'Golf', 'T-Roc', 'Tiguan', 'Passat', 'Touran', 'Caddy', 'Transporter', 'Amarok'],
-    'Volvo': ['XC40', 'XC60', 'XC90', 'V40', 'V60'],
-    'Autre marque': ['Autre modèle']
-  };
+  /* sélecteur de véhicule : Marque > Modèle > Version > Motorisation (données : data/vehicules.json) */
   const mk = $('#v-marque');
-  if (mk) {
-    const md = $('#v-modele'), yr = $('#v-annee'), en = $('#v-energie'), go = $('#v-go');
+  if (mk && $('#v-version') && $('#v-moteur') && $('#v-res')) {
+    const md = $('#v-modele'), vs = $('#v-version'), mo = $('#v-moteur'), go = $('#v-go'), res = $('#v-res'), msg = $('#v-msg');
     const opt = (v, t = v) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
     const reset = (sel, txt) => { sel.replaceChildren(opt('', txt)); sel.disabled = true; };
-    Object.keys(CARS).forEach(b => mk.append(opt(b)));
-    const now = new Date().getFullYear();
-    const fillYears = () => { yr.replaceChildren(opt('', 'Choisir l’année…')); for (let y = now; y >= 1995; y--) yr.append(opt(String(y))); yr.disabled = false; };
-    const update = () => {
-      const ok = mk.value && md.value && yr.value && en.value;
-      go.setAttribute('aria-disabled', String(!ok));
-      const q = new URLSearchParams({ marque: mk.value, modele: md.value, annee: yr.value, energie: en.value });
-      go.href = 'contact.html?' + q.toString() + '#devis';
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+    let DB = {};
+    const keys = o => Object.keys(o || {}).filter(k => k[0] !== '_').sort((x, y) => x.localeCompare(y, 'fr'));
+    const engine = () => ((DB[mk.value] || {})[md.value] || {})[vs.value]?.[Number(mo.value)];
+    const show = () => {
+      const e = mo.value !== '' ? engine() : null;
+      go.setAttribute('aria-disabled', String(!e));
+      if (!e) { res.hidden = true; go.href = 'contact.html#devis'; return; }
+      const [nom, nrj, ch, nm, gch, gnm, prix] = e;
+      const label = [mk.value, md.value, vs.value, nom].join(' ');
+      const q = new URLSearchParams({ vehicule: label, service: 'Reprogrammation moteur' });
+      go.href = 'contact.html?' + q + '#devis';
+      res.replaceChildren();
+      const head = el('div', 'vr-h');
+      head.append(el('span', 'vr-k', mk.value + ' ' + md.value), el('span', 'vr-t', vs.value + ' · ' + nom + ' · ' + nrj));
+      const row = (t, a, g, u) => {
+        const r = el('div', 'vr-c'); r.append(el('span', 'vr-l', t));
+        const v = el('b', null, a != null ? a + ' ' + u : '–'); r.append(v);
+        r.append(el('span', 'vr-g', g != null && a != null ? '+' + g + ' ' + u + ' → ' + (a + g) + ' ' + u : 'Gain : sur devis'));
+        return r;
+      };
+      const grid = el('div', 'vr-g3');
+      grid.append(row('Puissance d’origine', ch, gch, 'ch'), row('Couple d’origine', nm, gnm, 'Nm'));
+      const pr = el('div', 'vr-c'); pr.append(el('span', 'vr-l', 'Stage 1'), el('b', null, prix ? prix + ' € TTC' : 'Sur devis'), el('span', 'vr-g', 'Fichier d’origine sauvegardé'));
+      grid.append(pr);
+      const bt = el('div', 'btns');
+      const a1 = el('a', 'btn p', 'Demander mon devis'); a1.href = go.href;
+      const a2 = el('a', 'btn wa', 'WhatsApp'); a2.rel = 'noopener';
+      a2.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent('Bonjour Perf&Diag, je souhaite un devis pour : ' + label);
+      bt.append(a1, a2);
+      res.append(head, grid, el('p', 'vr-n', 'Valeurs d’origine indicatives. Gains confirmés après lecture du calculateur.'), bt);
+      res.hidden = false; msg.textContent = '';
     };
+    const fill = (sel, list, txt) => { reset(sel, txt); list.forEach(([v, t]) => sel.append(opt(v, t))); sel.disabled = !list.length; };
     mk.addEventListener('change', () => {
-      reset(md, 'Choisir le modèle…'); reset(yr, 'En attente du modèle…'); en.disabled = true; en.value = '';
-      if (mk.value) { (CARS[mk.value] || []).forEach(m => md.append(opt(m))); md.disabled = false; }
-      update();
+      fill(md, keys(DB[mk.value]).map(k => [k, k]), 'Choisir le modèle…');
+      reset(vs, 'En attente du modèle…'); reset(mo, 'En attente de la version…'); show();
     });
-    md.addEventListener('change', () => { if (md.value) fillYears(); else reset(yr, 'En attente du modèle…'); update(); });
-    yr.addEventListener('change', () => { en.disabled = !yr.value; update(); });
-    en.addEventListener('change', update);
+    md.addEventListener('change', () => {
+      fill(vs, keys((DB[mk.value] || {})[md.value]).reverse().map(k => [k, k]), 'Choisir la version…');
+      reset(mo, 'En attente de la version…'); show();
+    });
+    vs.addEventListener('change', () => {
+      const l = (((DB[mk.value] || {})[md.value] || {})[vs.value] || []).map((e, i) => [String(i), e[0] + ' · ' + e[1]]);
+      fill(mo, l, 'Choisir la motorisation…'); show();
+    });
+    mo.addEventListener('change', show);
     go.addEventListener('click', e => {
       if (go.getAttribute('aria-disabled') === 'true') {
         e.preventDefault();
-        const first = [mk, md, yr, en].find(s => !s.value);
-        $('#v-msg').textContent = 'Complétez les 4 champs pour continuer.';
-        if (first && !first.disabled) first.focus();
+        msg.textContent = 'Complétez les 4 champs, ou demandez directement un devis si votre véhicule n’est pas listé.';
+        const first = [mk, md, vs, mo].find(s => !s.value && !s.disabled); if (first) first.focus();
       }
     });
-    update();
+    fetch('data/vehicules.json').then(r => r.json()).then(d => {
+      DB = d; keys(DB).forEach(b => mk.append(opt(b)));
+      mk.append(opt('Autre', 'Autre marque / non listé'));
+    }).catch(() => { msg.textContent = 'Liste indisponible : demandez votre devis directement.'; });
+    mk.addEventListener('change', () => { if (mk.value === 'Autre') { location.href = 'contact.html?service=Reprogrammation%20moteur#devis'; } });
+    show();
   }
 
   /* filtres réalisations */
@@ -94,8 +101,8 @@
   const f = $('#f');
   if (f) {
     const p = new URLSearchParams(location.search);
-    const v = ['marque', 'modele', 'annee', 'energie'].map(k => p.get(k)).filter(Boolean).join(' ');
-    if (v) $('#modele').value = v.slice(0, 80);
+    const v = p.get('vehicule') || ['marque', 'modele', 'annee', 'energie'].map(k => p.get(k)).filter(Boolean).join(' ');
+    if (v) $('#modele').value = v.slice(0, 120);
     if (p.get('pro')) { $('#tpro').checked = true; $('#besoin').value = 'Partenariat garage / pro'; }
     const svc = p.get('service'); if (svc) { const o = $$('#besoin option').find(o => o.value === svc); if (o) $('#besoin').value = svc; }
     $('#plaque').addEventListener('input', e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9 -]/g, ''); });

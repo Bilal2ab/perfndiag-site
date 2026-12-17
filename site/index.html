@@ -233,11 +233,7 @@
           class="logo"
           href="index.html"
           aria-label="Perf&amp;Diag, électronique automobile, accueil"
-          ><img src="img/logo-icon.webp" width="69" height="30" alt="" /><span
-            class="lk"
-            ><span class="lk1">Perf<b>&amp;</b>Diag</span
-            ><span class="lk2">Électronique automobile</span></span
-          ></a
+          ><img src="img/logo-icon.webp" width="69" height="30" alt="" /><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a
         >
         <nav class="main" id="nav" aria-label="Navigation principale">
           <a href="reprogrammation-moteur-ajaccio.html"
@@ -470,20 +466,15 @@
                 </select>
               </div>
               <div>
-                <label class="flab" for="v-annee">3. Année</label
-                ><select id="v-annee" disabled>
+                <label class="flab" for="v-version">3. Version</label
+                ><select id="v-version" disabled>
                   <option value="">En attente du modèle…</option>
                 </select>
               </div>
               <div>
-                <label class="flab" for="v-energie">4. Motorisation</label
-                ><select id="v-energie" disabled>
-                  <option value="">Choisir…</option>
-                  <option>Diesel</option>
-                  <option>Essence</option>
-                  <option>Hybride</option>
-                  <option>Électrique</option>
-                  <option>GPL / Éthanol</option>
+                <label class="flab" for="v-moteur">4. Motorisation</label
+                ><select id="v-moteur" disabled>
+                  <option value="">En attente de la version…</option>
                 </select>
               </div>
               <div class="go">
@@ -505,6 +496,7 @@
                 >
               </div>
             </div>
+          <div id="v-res" class="vres" hidden aria-live="polite"></div>
           </div>
           <ul class="trust">
             <li>
@@ -1022,10 +1014,7 @@
                 width="69"
                 height="30"
                 alt=""
-              /><span class="lk"
-                ><span class="lk1">Perf<b>&amp;</b>Diag</span
-                ><span class="lk2">Électronique automobile</span></span
-              ></a
+              /><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a
             >
             <p style="margin-top: 16px">
               Votre centre technique automobile à Ajaccio : reprogrammation,
