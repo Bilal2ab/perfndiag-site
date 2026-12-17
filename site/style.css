@@ -181,6 +181,11 @@ ul.ticks li::before{content:"";position:absolute;left:2px;top:.5em;width:14px;he
 .job .t p{color:var(--mute);font-size:15px;margin:0}
 .job .k{font:700 12px "Orbitron";color:var(--red);text-transform:uppercase;letter-spacing:.08em}
 .job h3{margin:6px 0 6px}
+.job .shot{aspect-ratio:4/5;background:#141417;overflow:hidden}
+.job .ba:has(img){grid-template-columns:1fr}
+.job .ba .ph:has(img){aspect-ratio:8/5;display:block;overflow:hidden}
+.job .shot img,.job .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.job .ph em{z-index:1}
 
 /* faq */
 details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
