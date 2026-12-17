@@ -7,7 +7,7 @@ import json, os, urllib.parse, html
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "site")
 
 # ---------- INFOS DE L'ENTREPRISE ----------
-SITE_URL = "https://www.perfdiag-ajaccio.com"   # domaine (à confirmer)
+SITE_URL = "https://perfndiag.com"   # domaine (à confirmer)
 PHONE_DISPLAY = "07 76 71 25 95"
 PHONE_INTL = "+33776712595"
 WHATSAPP = "33776712595"
@@ -381,7 +381,7 @@ def page_ml():
     return head(P_ML,"Mentions légales et confidentialité | Perf&Diag Ajaccio","Mentions légales et politique de confidentialité du site Perf&Diag, Ajaccio.") + page_hero(P_ML,"Mentions légales","Informations","Mentions <em>légales</em>","",False) + f'''
 <section class="band"><div class="wrap" style="max-width:820px">
 <h3>Éditeur du site</h3><p>Perf&amp;Diag (forme juridique à compléter)<br>Activité mobile, Ajaccio (Corse-du-Sud)<br>SIREN : 999 625 692 · SIRET : 999 625 692 00010<br>Téléphone : {PHONE_DISPLAY} · E-mail : {EMAIL}<br>Directeur de la publication : à compléter</p>
-<h3>Hébergement</h3><p>Hébergeur : à compléter (nom, adresse, téléphone).</p>
+<h3>Hébergement</h3><p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis (cloudflare.com, +1 650 319 8930).</p>
 <h3 id="donnees">Données personnelles</h3><p>Le site n'enregistre aucune donnée sur un serveur et n'utilise aucun cookie publicitaire. Les informations du formulaire (nom, téléphone, véhicule) vous sont présentées pour être envoyées par WhatsApp ou e-mail : elles servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues. Vous pouvez demander leur suppression à {EMAIL}.</p>
 <h3>Propriété intellectuelle</h3><p>Les textes et photos de ce site appartiennent à Perf&amp;Diag. Les marques automobiles citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</p>
 </div></section>
