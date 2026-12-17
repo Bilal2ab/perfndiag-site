@@ -194,7 +194,7 @@ def page_index():
 <div><label class="flab" for="v-plaque">Immatriculation (facultatif)</label><input id="v-plaque" type="text" maxlength="12" autocomplete="off" placeholder="AB-123-CD"></div>
 <div class="go"><span id="v-msg" role="status">Réponse personnalisée sur WhatsApp, devis gratuit.</span><a class="btn wa" id="v-go" href="{WA}" rel="noopener">{ico("doc")}Demander un devis</a></div>
 </div></div>
-<ul class="trust"><li>{ico("shield")}Fichier d'origine sauvegardé</li><li>{ico("truck")}Déplacement en Corse-du-Sud</li><li>{ico("car")}Toutes marques</li><li>{ico("tool")}Partenaire des garages</li></ul>
+<ul class="trust"><li>{ico("truck")}Déplacement en Corse-du-Sud</li><li>{ico("car")}Toutes marques</li><li>{ico("tool")}Partenaire des garages</li></ul>
 </div></section>
 
 <section class="band"><div class="wrap">
