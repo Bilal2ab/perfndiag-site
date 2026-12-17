@@ -327,7 +327,7 @@ def page_real():
     # (catégorie, étiquette, titre, texte, [(fichier, largeur, hauteur, alt, libellé avant/après)])
     jobs = [
      ("cles","Clés","Double de clé Smart Fortwo","Clé supplémentaire programmée sur l'antidémarrage, sur place.",
-      [("double-cle-smart-fortwo-ajaccio",693,1200,"Double de clé Smart Fortwo programmé par Perf&Diag à Ajaccio","")]),
+      [("double-cle-smart-fortwo-ajaccio",693,1200,"Double de clé Smart Fortwo programmé par Perf&Diag à Ajaccio","","p90")]),
      ("adblue","Antipollution","Intervention électronique AdBlue","Utilitaire Peugeot / Citroën, calculateur moteur Delphi, intervention par la prise OBD.",
       [("intervention-adblue-utilitaire-peugeot-citroen-ajaccio",900,1200,"Intervention électronique AdBlue sur un utilitaire Peugeot Citroën à Ajaccio","")]),
      ("adblue","Antipollution","Intervention FAP","Message « Défaut moteur : arrêtez le véhicule » avant, tableau de bord sans défaut après.",
@@ -336,13 +336,14 @@ def page_real():
      ("adblue","Antipollution","Intervention FAP BMW X5","Lecture et écriture du calculateur moteur Bosch par la prise OBD.",
       [("intervention-fap-bmw-x5-ajaccio",900,1200,"Intervention FAP sur BMW X5, calculateur Bosch, Ajaccio","")]),
      ("perf","Performance","Reprogrammation Stage 1 Maserati Ghibli","Optimisation du calculateur moteur pour plus de puissance et de couple.",
-      [("reprogrammation-stage-1-maserati-ghibli-ajaccio",684,1200,"Reprogrammation moteur Stage 1 d'une Maserati Ghibli à Ajaccio","")]),
+      [("reprogrammation-stage-1-maserati-ghibli-ajaccio",684,1200,"Reprogrammation moteur Stage 1 d'une Maserati Ghibli à Ajaccio","","p75")]),
      ("adblue","Antipollution","Intervention FAP Mercedes Classe A","Intervention sur le calculateur moteur par la prise OBD.",
       [("intervention-fap-mercedes-classe-a-ajaccio",683,1200,"Intervention FAP sur Mercedes Classe A en Corse-du-Sud","")]),
     ]
-    def img(f,w,h,alt,lab):
+    def img(f,w,h,alt,lab,pos=""):
+        sty = f' class="{pos}"' if pos else ''  # recadrage vertical (CSS, pas de style inline : CSP)
         tag = f'<em>{lab}</em>' if lab else ''
-        return f'<div class="ph{" after" if lab=="Après" else ""}">{tag}<img src="{D}{f}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async"></div>'
+        return f'<div class="ph{" after" if lab=="Après" else ""}">{tag}<img src="{D}{f}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}" loading="lazy" decoding="async"{sty}></div>'
     cards = "".join(f'<article class="job rv" data-c="{c}"><div class="{"ba" if len(ims)>1 else "shot"}">{"".join(img(*i) for i in ims)}</div><div class="t"><span class="k">{k}</span><h3>{t}</h3><p>{d}</p></div></article>' for c,k,t,d,ims in jobs)
     f = [("all","Tout"),("perf","Performance"),("adblue","Antipollution"),("cles","Clés")]
     return head(P_REAL,"Réalisations en photos à Ajaccio | Perf&Diag",
