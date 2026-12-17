@@ -380,7 +380,7 @@ def page_contact():
 def page_ml():
     return head(P_ML,"Mentions légales et confidentialité | Perf&Diag Ajaccio","Mentions légales et politique de confidentialité du site Perf&Diag, Ajaccio.") + page_hero(P_ML,"Mentions légales","Informations","Mentions <em>légales</em>","",False) + f'''
 <section class="band"><div class="wrap" style="max-width:820px">
-<h3>Éditeur du site</h3><p>Perf&amp;Diag (forme juridique à compléter)<br>Activité mobile, Ajaccio (Corse-du-Sud)<br>SIRET : à compléter<br>Téléphone : {PHONE_DISPLAY} · E-mail : {EMAIL}<br>Directeur de la publication : à compléter</p>
+<h3>Éditeur du site</h3><p>Perf&amp;Diag (forme juridique à compléter)<br>Activité mobile, Ajaccio (Corse-du-Sud)<br>SIREN : 999 625 692 · SIRET : 999 625 692 00010<br>Téléphone : {PHONE_DISPLAY} · E-mail : {EMAIL}<br>Directeur de la publication : à compléter</p>
 <h3>Hébergement</h3><p>Hébergeur : à compléter (nom, adresse, téléphone).</p>
 <h3 id="donnees">Données personnelles</h3><p>Le site n'enregistre aucune donnée sur un serveur et n'utilise aucun cookie publicitaire. Les informations du formulaire (nom, téléphone, véhicule) vous sont présentées pour être envoyées par WhatsApp ou e-mail : elles servent uniquement à répondre à votre demande et ne sont ni cédées ni revendues. Vous pouvez demander leur suppression à {EMAIL}.</p>
 <h3>Propriété intellectuelle</h3><p>Les textes et photos de ce site appartiennent à Perf&amp;Diag. Les marques automobiles citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</p>
