@@ -22,72 +22,28 @@
     els.forEach(e => io.observe(e));
   } else els.forEach(e => e.classList.add('in'));
 
-  /* sélecteur de véhicule : Marque > Modèle > Version > Motorisation (données : data/vehicules.json) */
-  const mk = $('#v-marque');
-  if (mk && $('#v-version') && $('#v-moteur') && $('#v-res')) {
-    const md = $('#v-modele'), vs = $('#v-version'), mo = $('#v-moteur'), go = $('#v-go'), res = $('#v-res'), msg = $('#v-msg');
-    const opt = (v, t = v) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o; };
-    const reset = (sel, txt) => { sel.replaceChildren(opt('', txt)); sel.disabled = true; };
-    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-    let DB = {};
-    const keys = o => Object.keys(o || {}).filter(k => k[0] !== '_').sort((x, y) => x.localeCompare(y, 'fr'));
-    const engine = () => ((DB[mk.value] || {})[md.value] || {})[vs.value]?.[Number(mo.value)];
-    const show = () => {
-      const e = mo.value !== '' ? engine() : null;
-      go.setAttribute('aria-disabled', String(!e));
-      if (!e) { res.hidden = true; go.href = 'contact.html#devis'; return; }
-      const [nom, nrj, ch, nm, gch, gnm, prix] = e;
-      const label = [mk.value, md.value, vs.value, nom].join(' ');
-      const q = new URLSearchParams({ vehicule: label, service: 'Reprogrammation moteur' });
-      go.href = 'contact.html?' + q + '#devis';
-      res.replaceChildren();
-      const head = el('div', 'vr-h');
-      head.append(el('span', 'vr-k', mk.value + ' ' + md.value), el('span', 'vr-t', vs.value + ' · ' + nom + ' · ' + nrj));
-      const row = (t, a, g, u) => {
-        const r = el('div', 'vr-c'); r.append(el('span', 'vr-l', t));
-        const v = el('b', null, a != null ? a + ' ' + u : '–'); r.append(v);
-        r.append(el('span', 'vr-g', g != null && a != null ? '+' + g + ' ' + u + ' → ' + (a + g) + ' ' + u : 'Gain : sur devis'));
-        return r;
-      };
-      const grid = el('div', 'vr-g3');
-      grid.append(row('Puissance d’origine', ch, gch, 'ch'), row('Couple d’origine', nm, gnm, 'Nm'));
-      const pr = el('div', 'vr-c'); pr.append(el('span', 'vr-l', 'Stage 1'), el('b', null, prix ? prix + ' € TTC' : 'Sur devis'), el('span', 'vr-g', 'Fichier d’origine sauvegardé'));
-      grid.append(pr);
-      const bt = el('div', 'btns');
-      const a1 = el('a', 'btn p', 'Demander mon devis'); a1.href = go.href;
-      const a2 = el('a', 'btn wa', 'WhatsApp'); a2.rel = 'noopener';
-      a2.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent('Bonjour Perf&Diag, je souhaite un devis pour : ' + label);
-      bt.append(a1, a2);
-      res.append(head, grid, el('p', 'vr-n', 'Valeurs d’origine indicatives. Gains confirmés après lecture du calculateur.'), bt);
-      res.hidden = false; msg.textContent = '';
+  /* devis rapide : véhicule (+ immatriculation) -> message WhatsApp prérempli */
+  const vm = $('#v-modele'), vp = $('#v-plaque'), vgo = $('#v-go');
+  if (vm && vp && vgo && cfg.wa) {
+    const clean = s => String(s || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, 120);
+    const sync = () => {
+      const v = clean(vm.value), pl = clean(vp.value);
+      const t = ['Bonjour Perf&Diag, je souhaite un devis.'];
+      if (v) t.push('Véhicule : ' + v);
+      if (pl) t.push('Immatriculation : ' + pl);
+      vgo.href = 'https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(t.join('\n'));
     };
-    const fill = (sel, list, txt) => { reset(sel, txt); list.forEach(([v, t]) => sel.append(opt(v, t))); sel.disabled = !list.length; };
-    mk.addEventListener('change', () => {
-      fill(md, keys(DB[mk.value]).map(k => [k, k]), 'Choisir le modèle…');
-      reset(vs, 'En attente du modèle…'); reset(mo, 'En attente de la version…'); show();
-    });
-    md.addEventListener('change', () => {
-      fill(vs, keys((DB[mk.value] || {})[md.value]).reverse().map(k => [k, k]), 'Choisir la version…');
-      reset(mo, 'En attente de la version…'); show();
-    });
-    vs.addEventListener('change', () => {
-      const l = (((DB[mk.value] || {})[md.value] || {})[vs.value] || []).map((e, i) => [String(i), e[0] + ' · ' + e[1]]);
-      fill(mo, l, 'Choisir la motorisation…'); show();
-    });
-    mo.addEventListener('change', show);
-    go.addEventListener('click', e => {
-      if (go.getAttribute('aria-disabled') === 'true') {
+    vp.addEventListener('input', () => { vp.value = vp.value.toUpperCase().replace(/[^A-Z0-9 -]/g, ''); sync(); });
+    vm.addEventListener('input', sync);
+    [vm, vp].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); vgo.click(); } }));
+    vgo.addEventListener('click', e => {
+      if (!clean(vm.value) && !clean(vp.value)) {
         e.preventDefault();
-        msg.textContent = 'Complétez les 4 champs, ou demandez directement un devis si votre véhicule n’est pas listé.';
-        const first = [mk, md, vs, mo].find(s => !s.value && !s.disabled); if (first) first.focus();
+        $('#v-msg').textContent = 'Indiquez votre véhicule (modèle ou immatriculation).';
+        vm.focus();
       }
     });
-    fetch('data/vehicules.json').then(r => r.json()).then(d => {
-      DB = d; keys(DB).forEach(b => mk.append(opt(b)));
-      mk.append(opt('Autre', 'Autre marque / non listé'));
-    }).catch(() => { msg.textContent = 'Liste indisponible : demandez votre devis directement.'; });
-    mk.addEventListener('change', () => { if (mk.value === 'Autre') { location.href = 'contact.html?service=Reprogrammation%20moteur#devis'; } });
-    show();
+    sync();
   }
 
   /* filtres réalisations */
