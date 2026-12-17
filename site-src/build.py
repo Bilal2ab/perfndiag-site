@@ -171,7 +171,7 @@ FAQ_HOME = [
 def page_index():
     h = head(P_HOME,"Reprogrammation moteur, AdBlue, diagnostic auto à Ajaccio | Perf&Diag",
       "Perf&Diag, centre technique automobile à Ajaccio : reprogrammation moteur, solution AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés. Corse-du-Sud.",[faq_ld(FAQ_HOME)])
-    pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément, fichier d'origine sauvegardé."),
+    pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
                (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage et télécodage, activation d'options."),
                (P_ELEC+"#cles","key","Clés et antidémarrage","Double de clé, perte totale, télécommandes et dépannage antidémarrage.")]
@@ -187,16 +187,14 @@ def page_index():
 <div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" rel="noopener">{ico("wa")}WhatsApp</a></div>
 </div><div class="hart"><img src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></div></div>
 <div class="picker" id="picker" role="group" aria-labelledby="pk-t">
-<h2 id="pk-t">{ico("car")}Sélectionnez votre véhicule</h2>
-<p>Choisissez votre véhicule pour recevoir les prestations possibles et un devis personnalisé.</p>
+<h2 id="pk-t">{ico("car")}Indiquez votre véhicule</h2>
+<p>Indiquez votre véhicule, on vous répond sur WhatsApp avec les prestations possibles et un devis gratuit.</p>
 <div class="pgrid">
-<div><label class="flab" for="v-marque">1. Marque</label><select id="v-marque"><option value="">Choisir la marque…</option></select></div>
-<div><label class="flab" for="v-modele">2. Modèle</label><select id="v-modele" disabled><option value="">En attente de la marque…</option></select></div>
-<div><label class="flab" for="v-annee">3. Année</label><select id="v-annee" disabled><option value="">En attente du modèle…</option></select></div>
-<div><label class="flab" for="v-energie">4. Motorisation</label><select id="v-energie" disabled><option value="">Choisir…</option><option>Diesel</option><option>Essence</option><option>Hybride</option><option>Électrique</option><option>GPL / Éthanol</option></select></div>
-<div class="go"><span id="v-msg" role="status">Réponse personnalisée par téléphone ou WhatsApp.</span><a class="btn p" id="v-go" href="{P_CONT}#devis">{ico("doc")}Devis gratuit</a></div>
+<div><label class="flab" for="v-modele">Votre véhicule</label><input id="v-modele" type="text" maxlength="120" autocomplete="off" placeholder="Ex. : Peugeot 308 1.6 HDi 2015"></div>
+<div><label class="flab" for="v-plaque">Immatriculation (facultatif)</label><input id="v-plaque" type="text" maxlength="12" autocomplete="off" placeholder="AB-123-CD"></div>
+<div class="go"><span id="v-msg" role="status">Réponse personnalisée sur WhatsApp, devis gratuit.</span><a class="btn wa" id="v-go" href="{WA}" rel="noopener">{ico("doc")}Demander un devis</a></div>
 </div></div>
-<ul class="trust"><li>{ico("shield")}Fichier d'origine sauvegardé</li><li>{ico("truck")}Déplacement en Corse-du-Sud</li><li>{ico("car")}Toutes marques</li><li>{ico("tool")}Partenaire des garages</li></ul>
+<ul class="trust"><li>{ico("truck")}Déplacement en Corse-du-Sud</li><li>{ico("car")}Toutes marques</li><li>{ico("tool")}Partenaire des garages</li></ul>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -249,7 +247,7 @@ def page_perf():
              ("fuel","Agrément et économie","Plus de couple à bas régime, des reprises plus franches et des dépassements plus sûrs. En conduite souple, la consommation peut aussi baisser sur les moteurs diesel (éco-tuning).")]
     cards = "".join(f'<div class="card rv"><div class="ico">{ico(i)}</div><h3>{n}. {t}</h3><p>{d}</p></div>' for n,(i,t,d) in enumerate(steps,1))
     return head(P_PERF,"Reprogrammation moteur à Ajaccio | Perf&Diag",
-       "Reprogrammation moteur Stage 1 sur mesure à Ajaccio : plus de couple et d'agrément, éco-tuning, fichier d'origine sauvegardé. Diesel et essence, toutes marques, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_PERF,"Reprogrammation moteur")]) + page_hero(
+       "Reprogrammation moteur Stage 1 sur mesure à Ajaccio : plus de couple et d'agrément, éco-tuning. Diesel et essence, toutes marques, Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_PERF,"Reprogrammation moteur")]) + page_hero(
        P_PERF,"Reprogrammation moteur","Notre expertise moteur","Reprogrammation moteur <em>Stage 1</em> à Ajaccio",
        "La reprogrammation moteur Stage 1 consiste à optimiser le logiciel de votre calculateur (ECU) pour exploiter le vrai potentiel de votre véhicule, en respectant les tolérances du constructeur.") + f'''
 <section class="band"><div class="wrap">{head_c("La méthode","Qu'est-ce que la <em>reprogrammation</em> ?")}<div class="grid3" style="margin-top:44px">{cards}</div></div></section>

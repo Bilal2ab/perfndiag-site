@@ -446,41 +446,42 @@
                 />
                 <circle cx="7.5" cy="13.5" r="1" />
                 <circle cx="16.5" cy="13.5" r="1" /></svg
-              >Sélectionnez votre véhicule
+              >Indiquez votre véhicule
             </h2>
             <p>
-              Choisissez votre véhicule pour recevoir les prestations possibles
-              et un devis personnalisé.
+              Indiquez votre véhicule, on vous répond sur WhatsApp avec les
+              prestations possibles et un devis gratuit.
             </p>
             <div class="pgrid">
               <div>
-                <label class="flab" for="v-marque">1. Marque</label
-                ><select id="v-marque">
-                  <option value="">Choisir la marque…</option>
-                </select>
+                <label class="flab" for="v-modele">Votre véhicule</label
+                ><input
+                  id="v-modele"
+                  type="text"
+                  maxlength="120"
+                  autocomplete="off"
+                  placeholder="Ex. : Peugeot 308 1.6 HDi 2015"
+                />
               </div>
               <div>
-                <label class="flab" for="v-modele">2. Modèle</label
-                ><select id="v-modele" disabled>
-                  <option value="">En attente de la marque…</option>
-                </select>
-              </div>
-              <div>
-                <label class="flab" for="v-version">3. Version</label
-                ><select id="v-version" disabled>
-                  <option value="">En attente du modèle…</option>
-                </select>
-              </div>
-              <div>
-                <label class="flab" for="v-moteur">4. Motorisation</label
-                ><select id="v-moteur" disabled>
-                  <option value="">En attente de la version…</option>
-                </select>
+                <label class="flab" for="v-plaque"
+                  >Immatriculation (facultatif)</label
+                ><input
+                  id="v-plaque"
+                  type="text"
+                  maxlength="12"
+                  autocomplete="off"
+                  placeholder="AB-123-CD"
+                />
               </div>
               <div class="go">
                 <span id="v-msg" role="status"
-                  >Réponse personnalisée par téléphone ou WhatsApp.</span
-                ><a class="btn p" id="v-go" href="contact.html#devis"
+                  >Réponse personnalisée sur WhatsApp, devis gratuit.</span
+                ><a
+                  class="btn wa"
+                  id="v-go"
+                  href="https://wa.me/33776712595?text=Bonjour%20Perf%26Diag%2C%20je%20souhaite%20un%20devis."
+                  rel="noopener"
                   ><svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -492,27 +493,12 @@
                   >
                     <path d="M6 3h9l4 4v14H6z" />
                     <path d="M15 3v4h4M9 12h7M9 16h7" /></svg
-                  >Devis gratuit</a
+                  >Demander un devis</a
                 >
               </div>
             </div>
-          <div id="v-res" class="vres" hidden aria-live="polite"></div>
           </div>
           <ul class="trust">
-            <li>
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
-                <path d="M9 12l2 2 4-4" /></svg
-              >Fichier d'origine sauvegardé
-            </li>
             <li>
               <svg
                 viewBox="0 0 24 24"
@@ -596,7 +582,7 @@
               <h3>Performance</h3>
               <p>
                 Reprogrammation moteur sur mesure : plus de couple, plus
-                d'agrément, fichier d'origine sauvegardé.
+                d'agrément.
               </p>
               <span class="more">Découvrir →</span></a
             ><a class="card rv" href="solution-adblue-fap-egr-ajaccio.html"
