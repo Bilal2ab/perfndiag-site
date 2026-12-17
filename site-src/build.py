@@ -122,20 +122,20 @@ def head(page, title, desc, lds=()):
 
 def cta(title="Devis gratuit", text="Envoyez la plaque d'immatriculation ou le modèle de votre véhicule : premier avis et devis rapides, à Ajaccio ou en déplacement en Corse-du-Sud."):
     return f'''<section class="cta"><div class="wrap"><div><h2>{title}</h2><p>{text}</p></div>
-<div class="btns"><a class="btn w" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a><a class="btn o" href="{WA}" rel="noopener">{ico("wa")}WhatsApp</a></div></div></section>'''
+<div class="btns"><a class="btn w" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a><a class="btn o" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div></div></section>'''
 
 def foot():
-    soc = "".join(f'<li><a href="{u}" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
+    soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
 <div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
+<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
 </div>
 <div class="legal">© Perf&amp;Diag, Ajaccio · <a href="{P_ML}">Mentions légales et confidentialité</a> · Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</div>
 </div></footer>
-<nav class="mbar" aria-label="Contact rapide"><a class="c" href="{TEL}">{ico("phone")}Appeler</a><a class="w" href="{WA}" rel="noopener">{ico("wa")}WhatsApp</a><a href="{P_CONT}#devis">{ico("doc")}Devis</a></nav>
+<nav class="mbar" aria-label="Contact rapide"><a class="c" href="{TEL}">{ico("phone")}Appeler</a><a class="w" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a><a href="{P_CONT}#devis">{ico("doc")}Devis</a></nav>
 <script src="main.js" defer></script>
 </body>
 </html>
@@ -184,7 +184,7 @@ def page_index():
 <span class="badge">{ico("pin")}Électronique et performance à Ajaccio</span>
 <h1>Libérez le potentiel de votre <em>moteur</em></h1>
 <p class="lead"><b style="color:#fff">Voyant allumé ? Clé perdue ? Perte de puissance ?</b> Perf&amp;Diag a la solution : reprogrammation, antipollution, diagnostic, calculateurs et clés. Matériel de pointe, intervention rapide, devis gratuit.</p>
-<div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" rel="noopener">{ico("wa")}WhatsApp</a></div>
+<div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div>
 </div><div class="hart"><img src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></div></div>
 <div class="picker" id="picker" role="group" aria-labelledby="pk-t">
 <h2 id="pk-t">{ico("car")}Indiquez votre véhicule</h2>
@@ -192,7 +192,7 @@ def page_index():
 <div class="pgrid">
 <div><label class="flab" for="v-modele">Votre véhicule</label><input id="v-modele" type="text" maxlength="120" autocomplete="off" placeholder="Ex. : Peugeot 308 1.6 HDi 2015"></div>
 <div><label class="flab" for="v-plaque">Immatriculation (facultatif)</label><input id="v-plaque" type="text" maxlength="12" autocomplete="off" placeholder="AB-123-CD"></div>
-<div class="go"><span id="v-msg" role="status">Réponse personnalisée sur WhatsApp, devis gratuit.</span><a class="btn wa" id="v-go" href="{WA}" rel="noopener">{ico("doc")}Demander un devis</a></div>
+<div class="go"><span id="v-msg" role="status">Réponse personnalisée sur WhatsApp, devis gratuit.</span><a class="btn wa" id="v-go" href="{WA}" target="_blank" rel="noopener">{ico("doc")}Demander un devis</a></div>
 </div></div>
 <ul class="trust"><li>{ico("truck")}Déplacement en Corse-du-Sud</li><li>{ico("car")}Toutes marques</li><li>{ico("tool")}Partenaire des garages</li></ul>
 </div></section>
@@ -313,7 +313,7 @@ def page_pro():
        "Garages, carrossiers, négociants VO en Corse-du-Sud : sous-traitez diagnostic avancé, codage, programmation de calculateurs, clés et AdBlue à Perf&Diag, Ajaccio.",[crumbs_ld(P_PRO,"Espace Pros")]) + page_hero(
        P_PRO,"Espace Pros","Partenariat B2B","Votre partenaire <em>électronique</em>",
        "Garages, carrossiers et vendeurs de véhicules d'occasion : confiez-moi la partie électronique et programmation que vous ne faites pas en interne. Vous gardez la relation client, je m'occupe de la technique.", False) + f'''
-<section class="band"><div class="wrap"><div class="btns" style="margin-bottom:48px"><a class="btn p" href="{P_CONT}?pro=1#devis">Proposer un partenariat</a><a class="btn wa" href="{WA}" rel="noopener">{ico("wa")}WhatsApp pro</a></div>
+<section class="band"><div class="wrap"><div class="btns" style="margin-bottom:48px"><a class="btn p" href="{P_CONT}?pro=1#devis">Proposer un partenariat</a><a class="btn wa" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp pro</a></div>
 <div class="grid2">{"".join(f'<div class="card rv"><div class="row"><div class="ico">{ico(i)}</div><div><h3>{t}</h3><p>{d}</p></div></div></div>' for i,t,d in adv)}</div></div></section>
 <section class="band alt"><div class="wrap">{head_c("Pour qui ?","Les pros de l'<em>auto</em> en Corse-du-Sud")}
 <div class="grid2" style="margin-top:40px">{"".join(f'<div class="aud rv"><h3>{t}</h3><p style="color:var(--mute);margin:0">{d}</p></div>' for t,d in who)}</div></div></section>
@@ -351,8 +351,8 @@ def page_contact():
 <li>{ico("pin")}<p style="margin:0"><b>Intervention mobile</b><span>Ajaccio et toute la Corse-du-Sud, à domicile ou sur rendez-vous</span></p></li>
 <li>{ico("clock")}<p style="margin:0">{HOURS_TXT}<span>Sur rendez-vous uniquement</span></p></li>
 <li>{ico("mail")}<p style="margin:0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></li>
-<li>{ico("phone")}<p style="margin:0"><a href="{TEL}">{PHONE_DISPLAY}</a><span>Appel ou <a href="{WA}" rel="noopener" style="color:var(--red2)">WhatsApp</a></span></p></li>
-<li>{ico("chip")}<p style="margin:0"><a href="{INSTAGRAM}" rel="noopener">@perfndiag</a><span>Instagram et TikTok, contact en message privé</span></p></li>
+<li>{ico("phone")}<p style="margin:0"><a href="{TEL}">{PHONE_DISPLAY}</a><span>Appel ou <a href="{WA}" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp</a></span></p></li>
+<li>{ico("chip")}<p style="margin:0"><a href="{INSTAGRAM}" target="_blank" rel="noopener">@perfndiag</a><span>Instagram et TikTok, contact en message privé</span></p></li>
 </ul>
 <p class="foot">{ico("shield")}Je me déplace jusqu'à votre véhicule dans toute la Corse-du-Sud.</p>
 </div>
@@ -372,7 +372,7 @@ def page_contact():
 <p class="full" id="err" role="alert"></p>
 <div class="full"><button class="btn p" type="submit" style="width:100%">Envoyer ma demande {ico("doc")}</button></div>
 </form>
-<div id="sent" aria-live="polite"><h3>Votre demande est prête</h3><p style="color:var(--mute)">Choisissez comment l'envoyer :</p><div class="btns"><a class="btn wa" id="sw" href="#" rel="noopener">{ico("wa")}Par WhatsApp</a><a class="btn o" id="sm" href="#">{ico("mail")}Par e-mail</a></div></div>
+<div id="sent" aria-live="polite"><h3>Votre demande est prête</h3><p style="color:var(--mute)">Choisissez comment l'envoyer :</p><div class="btns"><a class="btn wa" id="sw" href="#" target="_blank" rel="noopener">{ico("wa")}Par WhatsApp</a><a class="btn o" id="sm" href="#">{ico("mail")}Par e-mail</a></div></div>
 <p style="color:var(--mute);font-size:13px;margin-top:20px">Vos informations servent uniquement à répondre à votre demande. <a href="{P_ML}#donnees">Confidentialité</a></p>
 </div></div></div></section>
 ''' + foot()
