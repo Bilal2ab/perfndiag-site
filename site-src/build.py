@@ -171,7 +171,7 @@ FAQ_HOME = [
 ]
 
 def page_index():
-    h = head(P_HOME,"Reprogrammation moteur, AdBlue, diagnostic auto à Ajaccio | Perf&Diag",
+    h = head(P_HOME,"Solution AdBlue, reprogrammation moteur, diagnostic auto à Ajaccio | Perf&Diag",
       "Perf&Diag, centre technique automobile à Ajaccio : reprogrammation moteur, solution AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés. Corse-du-Sud.",[faq_ld(FAQ_HOME)])
     pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
