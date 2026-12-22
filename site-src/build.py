@@ -61,7 +61,7 @@ I = {
 }
 def ico(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
 
-P_HOME, P_PERF, P_ANTI, P_ELEC, P_PRO, P_REAL, P_CONT, P_ML = ("index.html","reprogrammation-moteur-ajaccio.html","solution-adblue-fap-egr-ajaccio.html","diagnostic-electronique-ajaccio.html","espace-pros.html","realisations.html","contact.html","mentions-legales.html")
+P_HOME, P_PERF, P_ANTI, P_ELEC, P_PRO, P_REAL, P_CONT, P_ML, P_CLES = ("index.html","reprogrammation-moteur-ajaccio.html","solution-adblue-fap-egr-ajaccio.html","diagnostic-electronique-ajaccio.html","espace-pros.html","realisations.html","contact.html","mentions-legales.html","cle-voiture-ajaccio.html")
 NAV = [(P_PERF,"gauge","Performance"),(P_ANTI,"leaf","Antipollution"),(P_ELEC,"chip","Électronique"),(P_PRO,"truck","Espace Pros"),(P_REAL,"tool","Réalisations"),(P_CONT,"cal","Rendez-vous")]
 CITIES = ["Ajaccio","Porticcio","Bastelicaccia","Alata","Afa","Appietto","Sarrola-Carcopino","Cauro","Grosseto-Prugna","Pietrosella","Propriano","Sartène","Porto-Vecchio","Bonifacio"]
 
@@ -122,16 +122,16 @@ def head(page, title, desc, lds=()):
 <main id="contenu">
 '''
 
-def cta(title="Devis gratuit", text="Envoyez la plaque d'immatriculation ou le modèle de votre véhicule : premier avis et devis rapides, à Ajaccio ou en déplacement en Corse-du-Sud."):
+def cta(title="Devis gratuit", text="Envoyez la plaque d'immatriculation ou le modèle de votre véhicule : premier avis et devis rapides, à Ajaccio ou en déplacement en Corse-du-Sud.", wa=WA):
     return f'''<section class="cta"><div class="wrap"><div><h2>{title}</h2><p>{text}</p></div>
-<div class="btns"><a class="btn w" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a><a class="btn o" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div></div></section>'''
+<div class="btns"><a class="btn w" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a><a class="btn o" href="{wa}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div></div></section>'''
 
 def foot():
     soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
-<div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
+<div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_CLES}">Clés et antidémarrage</a></li></ul></div>
 <div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul><a class="gavis" href="{GOOGLE_AVIS}" target="_blank" rel="noopener">{ico("star")}Laisser un avis Google</a></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
 </div>
@@ -176,9 +176,9 @@ def page_index():
     pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
                (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage et télécodage, activation d'options."),
-               (P_ELEC+"#cles","key","Clés et antidémarrage","Double de clé, perte totale, télécommandes et dépannage antidémarrage.")]
+               (P_CLES,"key","Clés et antidémarrage","Double de clé, perte totale, télécommandes et dépannage antidémarrage.")]
     cards = "".join(f'<a class="card rv" href="{u}"><div class="ico">{ico(i)}</div><h3>{t}</h3><p>{d}</p><span class="more">Découvrir →</span></a>' for u,i,t,d in pillars)
-    symp = [(P_ANTI+"#adblue","drop","Défaut AdBlue","« Démarrage impossible dans X km »"),(P_ANTI+"#fap","cloud","FAP colmaté","Perte de puissance, régénérations ratées"),(P_ELEC,"warn","Voyant moteur allumé","Mode dégradé, voyant airbag, ABS, ESP"),(P_ELEC+"#calculateurs","bolt","Ne démarre plus","Antidémarrage, BSI, calculateur HS"),(P_ELEC+"#cles","key","Clé perdue ou HS","Double, perte totale, télécommande"),(P_ELEC+"#airbag","shield","Voyant airbag après un choc","Calculateur crash airbag à réparer")]
+    symp = [(P_ANTI+"#adblue","drop","Défaut AdBlue","« Démarrage impossible dans X km »"),(P_ANTI+"#fap","cloud","FAP colmaté","Perte de puissance, régénérations ratées"),(P_ELEC,"warn","Voyant moteur allumé","Mode dégradé, voyant airbag, ABS, ESP"),(P_ELEC+"#calculateurs","bolt","Ne démarre plus","Antidémarrage, BSI, calculateur HS"),(P_CLES,"key","Clé perdue ou HS","Double, perte totale, télécommande"),(P_ELEC+"#airbag","shield","Voyant airbag après un choc","Calculateur crash airbag à réparer")]
     sy = "".join(f'<a href="{u}">{ico(i)}<p style="margin:0"><b>{t}</b><span>{d}</span></p></a>' for u,i,t,d in symp)
     return h + f'''
 <section class="hero"><div class="wrap">
@@ -308,6 +308,38 @@ def page_elec():
 {cta()}
 ''' + foot()
 
+def page_cles():
+    wa = f"https://wa.me/{WHATSAPP}?text=" + urllib.parse.quote("Bonjour Perf&Diag, j'ai besoin d'une clé de voiture.\nVéhicule (marque, modèle, année) : \nClés qui fonctionnent encore : \nCommune : ")
+    devis = f"{P_CONT}?service=" + urllib.parse.quote("Clé / antidémarrage", safe="") + "#devis"
+    faq = [("Où faire un double de clé de voiture à Ajaccio ?","Perf&Diag programme des doubles de clé à Ajaccio et en Corse-du-Sud, selon la compatibilité du véhicule. L'intervention se fait sur rendez-vous, à côté de votre voiture : chez vous, à votre travail ou sur un lieu convenu ensemble."),
+           ("J'ai perdu toutes mes clés de voiture, est-ce possible d'en refaire une ?","Oui, pour un grand nombre de modèles, même sans clé d'origine. Envoyez la marque, le modèle et l'année : je vous dis si c'est faisable sur votre véhicule avant de me déplacer."),
+           ("Quels papiers faut-il préparer ?","La carte grise du véhicule et une pièce d'identité. C'est une sécurité pour vous : une clé n'est programmée que pour le propriétaire du véhicule ou une personne qu'il a autorisée."),
+           ("Ma télécommande ne marche plus, faut-il changer la clé ?","Pas toujours. Commencez par la pile. Si la voiture démarre mais ne s'ouvre plus à distance, le problème vient souvent de la télécommande ou de sa coque, pas de l'antidémarrage."),
+           ("Combien coûte un double de clé ?","Le prix dépend du modèle, du type de clé et du nombre de clés qui fonctionnent encore. Le devis est gratuit et vous l'avez avant l'intervention.")]
+    items = [("key","Double de clé","Il ne vous reste qu'une seule clé ? Faites programmer un double pendant qu'elle fonctionne encore : c'est plus simple qu'après une perte totale."),
+             ("radio","Clé et télécommande","Programmation de clés à transpondeur, de télécommandes et de cartes de démarrage. Remplacement de la télécommande ou de la coque abîmée."),
+             ("warn","Perte totale de clés","Plus aucune clé ? Pour un grand nombre de modèles, une nouvelle clé peut être programmée sur l'antidémarrage, même sans clé d'origine."),
+             ("shield","Dépannage antidémarrage","Voyant clé allumé, clé non reconnue, moteur qui ne démarre plus : je recherche si la panne vient de la clé, de l'antenne ou du calculateur.")]
+    cards = "".join(f'<div class="card rv"><div class="ico">{ico(i)}</div><h3>{t}</h3><p>{d}</p></div>' for i,t,d in items)
+    service = {"@context":"https://schema.org","@type":"Service","name":"Double de clé et programmation de clé de voiture à Ajaccio","serviceType":"Programmation de clé de voiture","url":f"{SITE_URL}/{P_CLES}","provider":{"@id":SITE_URL+"/#entreprise"},"areaServed":{"@type":"AdministrativeArea","name":"Corse-du-Sud"}}
+    hero = page_hero(P_CLES,"Clés de voiture","Clés et antidémarrage","Clé de voiture à <em>Ajaccio</em>",
+       "Double de clé, clé perdue, télécommande en panne ou antidémarrage bloqué : je programme votre clé sur place, à Ajaccio et en Corse-du-Sud, selon la compatibilité du véhicule.", False).replace("</div></section>",
+       f'<div class="btns"><a class="btn wa" href="{wa}" target="_blank" rel="noopener">{ico("wa")}Devis sur WhatsApp</a><a class="btn o" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a></div></div></section>')
+    return head(P_CLES,"Double de clé voiture à Ajaccio, clé perdue | Perf&Diag",
+       "Double de clé de voiture à Ajaccio, clé perdue, télécommande, antidémarrage : programmation sur place selon le véhicule, partout en Corse-du-Sud. Devis gratuit.",[service,faq_ld(faq),crumbs_ld(P_CLES,"Clés de voiture")]) + hero + f'''
+<section class="band"><div class="wrap">{head_c("Mes prestations","Double, perte ou <em>panne</em> de clé")}<div class="grid2" style="margin-top:44px">{cards}</div></div></section>
+<section class="band alt"><div class="wrap grid2" style="align-items:center">
+<figure class="job rv" style="margin:0 auto;width:100%;max-width:440px"><div class="shot"><div class="ph"><img class="p90" src="img/realisations/double-cle-smart-fortwo-ajaccio.webp" width="693" height="1200" alt="Double de clé Smart Fortwo programmé par Perf&amp;Diag à Ajaccio" loading="lazy" decoding="async"></div></div><figcaption class="t"><span class="k">Réalisation</span><p>Double de clé programmé sur place pour une Smart Fortwo.</p></figcaption></figure>
+<div class="rv"><span class="kick">À préparer</span><h2>Pour un devis <em>rapide</em></h2><ul class="ticks"><li>La marque, le modèle et l'année du véhicule, ou sa plaque</li><li>Le nombre de clés qui fonctionnent encore</li><li>Une photo de votre clé, si vous en avez une</li><li>Ce que fait la voiture : elle s'ouvre, elle démarre, un voyant s'allume</li><li>La commune où se trouve le véhicule</li></ul><p class="fix"><b>Le jour du rendez-vous :</b> prévoyez la carte grise et une pièce d'identité.</p><p style="margin-top:24px"><a class="btn p" href="{devis}">{ico("doc")}Demander un devis</a></p></div>
+</div></section>
+<section class="band"><div class="wrap">{head_c("Rendez-vous","Comment ça se <em>passe</em>")}
+<div class="steps" style="margin-top:40px"><div class="step rv"><h3>Contact</h3><p>Vous m'envoyez le modèle du véhicule et votre problème par téléphone ou WhatsApp.</p></div><div class="step rv"><h3>Compatibilité</h3><p>Je vérifie ce qui est possible sur votre véhicule et je vous fais un devis gratuit.</p></div><div class="step rv"><h3>Programmation</h3><p>Je viens jusqu'à la voiture et je programme la clé sur place.</p></div><div class="step rv"><h3>Essai</h3><p>On teste ensemble l'ouverture, la fermeture et le démarrage avec chaque clé.</p></div></div>
+<p class="lead" style="margin-top:36px">Je me déplace à {", ".join(CITIES[:-1])}, {CITIES[-1]} et dans toute la Corse-du-Sud, tous les jours de 9h à 19h30, sur rendez-vous.</p>
+<p>Vous êtes garagiste ou vendeur de véhicules d'occasion ? <a href="{P_PRO}">Voir l'espace pros</a>. Un autre voyant ou une panne électronique ? <a href="{P_ELEC}">Voir le diagnostic électronique</a>.</p></div></section>
+<section class="band alt"><div class="wrap" style="max-width:900px">{head_c("FAQ","Clés de voiture : vos <em>questions</em>")}<div style="margin-top:36px">{faq_html(faq)}</div></div></section>
+{cta("Besoin d'une clé ?","Envoyez le modèle de votre véhicule et une photo de votre clé : je vous réponds avec ce qui est possible et un devis gratuit.",wa)}
+''' + foot()
+
 def page_pro():
     adv = [("truck","Je viens à votre atelier","Déplacement à Ajaccio et en Corse-du-Sud : le véhicule reste sur votre pont."),("chip","Le matériel que vous n'avez pas","Outils de diagnostic avancés et programmateurs pour les véhicules sécurisés et les calculateurs."),("euro","Vous gardez votre client","Vous facturez votre client, je vous facture la prestation. Aucun contact direct sans votre accord."),("clock","Réactivité","Réponse rapide pour ne pas immobiliser vos véhicules plus longtemps que nécessaire.")]
     who = [("Garages mécaniques","Pannes électroniques introuvables, codage d'injecteurs, apprentissages, calculateurs à remplacer, reprogrammation."),("Carrossiers","Calibrations et codages après remplacement de pièces, effacement des défauts airbags et capteurs après choc."),("Négociants et vendeurs VO","Préparation électronique avant la vente : défauts, voyants, clés manquantes, codages, AdBlue."),("Dépanneurs et loueurs","Doubles de clés, perte totale, véhicules immobilisés par l'antidémarrage.")]
@@ -409,7 +441,7 @@ def page_ml():
 </div></section>
 ''' + foot()
 
-_PAGES_RE = "reprogrammation-moteur-ajaccio|solution-adblue-fap-egr-ajaccio|diagnostic-electronique-ajaccio|espace-pros|realisations|contact|mentions-legales"
+_PAGES_RE = "reprogrammation-moteur-ajaccio|solution-adblue-fap-egr-ajaccio|diagnostic-electronique-ajaccio|espace-pros|realisations|contact|mentions-legales|cle-voiture-ajaccio"
 def clean_urls(s):
     """Cloudflare Pages sert /contact (et redirige /contact.html) : liens et URL sans .html."""
     import re
@@ -419,10 +451,10 @@ def clean_urls(s):
     s = re.sub(r'href="(' + _PAGES_RE + r')\.html', r'href="/\1', s)
     return s
 
-PAGES = {P_HOME:page_index,P_PERF:page_perf,P_ANTI:page_anti,P_ELEC:page_elec,P_PRO:page_pro,P_REAL:page_real,P_CONT:page_contact,P_ML:page_ml}
+PAGES = {P_HOME:page_index,P_PERF:page_perf,P_ANTI:page_anti,P_ELEC:page_elec,P_CLES:page_cles,P_PRO:page_pro,P_REAL:page_real,P_CONT:page_contact,P_ML:page_ml}
 # Pages modifiées à la main par Bilal : ne plus les régénérer
 MANUAL = {P_HOME, P_ANTI, P_ELEC, P_REAL}  # pages éditées à la main par Bilal
-PRIO = {P_HOME:"1.0",P_PERF:"0.9",P_ANTI:"0.9",P_ELEC:"0.9",P_PRO:"0.7",P_REAL:"0.6",P_CONT:"0.8",P_ML:"0.2"}
+PRIO = {P_HOME:"1.0",P_PERF:"0.9",P_ANTI:"0.9",P_ELEC:"0.9",P_CLES:"0.9",P_PRO:"0.7",P_REAL:"0.6",P_CONT:"0.8",P_ML:"0.2"}
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
