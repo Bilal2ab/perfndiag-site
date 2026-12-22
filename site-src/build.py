@@ -406,18 +406,28 @@ def page_ml():
 </div></section>
 ''' + foot()
 
+_PAGES_RE = "reprogrammation-moteur-ajaccio|solution-adblue-fap-egr-ajaccio|diagnostic-electronique-ajaccio|espace-pros|realisations|contact|mentions-legales"
+def clean_urls(s):
+    """Cloudflare Pages sert /contact (et redirige /contact.html) : liens et URL sans .html."""
+    import re
+    s = re.sub(r'(https://perfndiag\.com/)index\.html', r'\1', s)
+    s = re.sub(r'(https://perfndiag\.com/)(' + _PAGES_RE + r')\.html', r'\1\2', s)
+    s = re.sub(r'href="index\.html', 'href="/', s)
+    s = re.sub(r'href="(' + _PAGES_RE + r')\.html', r'href="/\1', s)
+    return s
+
 PAGES = {P_HOME:page_index,P_PERF:page_perf,P_ANTI:page_anti,P_ELEC:page_elec,P_PRO:page_pro,P_REAL:page_real,P_CONT:page_contact,P_ML:page_ml}
 # Pages modifiées à la main par Bilal : ne plus les régénérer
-MANUAL = {P_HOME, P_ANTI, P_ELEC}  # pages éditées à la main par Bilal
+MANUAL = {P_HOME, P_ANTI, P_ELEC, P_REAL}  # pages éditées à la main par Bilal
 PRIO = {P_HOME:"1.0",P_PERF:"0.9",P_ANTI:"0.9",P_ELEC:"0.9",P_PRO:"0.7",P_REAL:"0.6",P_CONT:"0.8",P_ML:"0.2"}
 
 if __name__ == "__main__":
     for name, fn in PAGES.items():
         if name in MANUAL: continue
-        with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh: fh.write(fn())
+        with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh: fh.write(clean_urls(fn()))
     with open(os.path.join(OUT,"robots.txt"),"w") as fh:
         fh.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     with open(os.path.join(OUT,"sitemap.xml"),"w") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          "".join(f"  <url><loc>{SITE_URL}/{'' if n==P_HOME else n}</loc><priority>{PRIO[n]}</priority></url>\n" for n in PAGES) + "</urlset>\n")
+          "".join(f"  <url><loc>{SITE_URL}/{'' if n==P_HOME else n[:-5]}</loc><priority>{PRIO[n]}</priority></url>\n" for n in PAGES) + "</urlset>\n")
     print("OK", list(PAGES))
