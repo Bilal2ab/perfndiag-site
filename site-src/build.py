@@ -171,8 +171,8 @@ FAQ_HOME = [
 ]
 
 def page_index():
-    h = head(P_HOME,"Solution AdBlue, reprogrammation moteur, diagnostic auto à Ajaccio | Perf&Diag",
-      "Perf&Diag, centre technique automobile à Ajaccio : reprogrammation moteur, solution AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés. Corse-du-Sud.",[faq_ld(FAQ_HOME)])
+    h = head(P_HOME,"Solutions AdBlue, FAP, EGR et reprogrammation à Ajaccio | Perf&Diag",
+      "Perf&Diag à Ajaccio : solutions AdBlue, FAP et EGR, reprogrammation moteur, diagnostic, calculateurs et clés. Appelez le 07 76 71 25 95.",[faq_ld(FAQ_HOME)])
     pillars = [(P_PERF,"gauge","Performance","Reprogrammation moteur sur mesure : plus de couple, plus d'agrément."),
                (P_ANTI,"leaf","Antipollution","Solution AdBlue, solution FAP, solution EGR : diagnostic, nettoyage et réparation durables."),
                (P_ELEC,"chip","Électronique","Diagnostic constructeur, clonage de calculateurs, codage et télécodage, activation d'options."),
