@@ -208,6 +208,7 @@ details.q div{padding:0 22px 20px;color:var(--mute)}
 .cinfo svg{width:24px;height:24px;color:var(--red);flex:none;margin-top:3px}
 .cinfo a{color:var(--ink);text-decoration:none}
 .cinfo span{display:block;color:var(--mute)}
+.side .avis{margin-bottom:28px}
 .side .foot{margin-top:auto;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;display:flex;gap:10px}
 .side .foot svg{width:20px;height:20px;color:var(--red);flex:none}
 form.devis{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -243,6 +244,9 @@ footer a{color:var(--mute);text-decoration:none}
 footer a:hover{color:#fff}
 footer ul{list-style:none;padding:0;margin:0}
 footer li{margin:8px 0}
+footer .gavis{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:10px 16px;border:1px solid var(--line);border-radius:8px;color:#fff;font-weight:600}
+footer .gavis:hover{border-color:var(--red)}
+.gavis svg{width:18px;height:18px;color:var(--red);flex:none}
 .legal{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:14px}
 @media(min-width:1181px){footer{padding-bottom:64px}}
 

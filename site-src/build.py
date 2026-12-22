@@ -14,12 +14,13 @@ WHATSAPP = "33776712595"
 EMAIL = "perfndiag@gmail.com"
 STREET = ""                                      # pas de local : activité mobile
 POSTCODE = "20000"
-HOURS_TXT = "Lundi au samedi : 9h00 - 12h00 / 14h00 - 18h30"
-HOURS_LD = ["Mo-Sa 09:00-12:00", "Mo-Sa 14:00-18:30"]
+HOURS_TXT = "Tous les jours : 9h00 - 19h30"
+HOURS_LD = ["Mo-Su 09:00-19:30"]
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote("Perf&Diag Ajaccio")
 FACEBOOK = ""
 INSTAGRAM = "https://www.instagram.com/perfndiag/"
-TIKTOK = "https://www.tiktok.com/@perfndiag"
+TIKTOK = "https://www.tiktok.com/@perndiag"
+GOOGLE_AVIS = "https://g.page/r/CXcQPnTMpBZLEBM/review"   # lien « Demander des avis » de la fiche Google
 # -------------------------------------------
 
 WA = f"https://wa.me/{WHATSAPP}?text=" + urllib.parse.quote("Bonjour Perf&Diag, j'ai besoin d'un renseignement pour mon véhicule : ")
@@ -55,6 +56,7 @@ I = {
  "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
  "tool": '<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>',
+ "star": '<path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1.1 6.3L12 17.4l-5.6 3 1.1-6.3L3 9.7l6.2-.9z"/>',
  "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
 }
 def ico(n): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{I[n]}</svg>'
@@ -125,12 +127,12 @@ def cta(title="Devis gratuit", text="Envoyez la plaque d'immatriculation ou le m
 <div class="btns"><a class="btn w" href="{TEL}">{ico("phone")}{PHONE_DISPLAY}</a><a class="btn o" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div></div></section>'''
 
 def foot():
-    soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perfndiag",TIKTOK)) if u)
+    soc = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a></li>' for n,u in (("Facebook",FACEBOOK),("Instagram @perfndiag",INSTAGRAM),("TikTok @perndiag",TIKTOK)) if u)
     return f'''</main>
 <footer><div class="wrap"><div class="cols">
 <div><a class="logo" href="index.html" aria-label="Perf&amp;Diag, accueil"><img src="img/logo-icon.webp" width="69" height="30" alt=""><img class="lkimg" src="img/logo-texte.webp" width="160" height="40" alt="Perf&amp;Diag, électronique automobile"></a><p style="margin-top:16px">Votre centre technique automobile à Ajaccio : reprogrammation, antipollution, diagnostic électronique, calculateurs et clés. Intervention mobile à Ajaccio et dans toute la Corse-du-Sud.</p></div>
 <div><h4>Prestations</h4><ul><li><a href="{P_PERF}">Reprogrammation moteur</a></li><li><a href="{P_ANTI}#adblue">Solution AdBlue</a></li><li><a href="{P_ANTI}#fap">Solution FAP</a></li><li><a href="{P_ANTI}#egr">Solution EGR</a></li><li><a href="{P_ELEC}">Diagnostic électronique</a></li><li><a href="{P_ELEC}#calculateurs">Clonage de calculateurs</a></li><li><a href="{P_ELEC}#cles">Clés et antidémarrage</a></li></ul></div>
-<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul></div>
+<div><h4>Contact</h4><ul><li><a href="{TEL}">{PHONE_DISPLAY}</a></li><li><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li>Intervention mobile : Ajaccio et Corse-du-Sud</li><li>{HOURS_TXT}, sur rendez-vous</li>{soc}</ul><a class="gavis" href="{GOOGLE_AVIS}" target="_blank" rel="noopener">{ico("star")}Laisser un avis Google</a></div>
 <div><h4>Zone d'intervention</h4><p>{", ".join(CITIES)} et toute la Corse-du-Sud.</p><p><a href="{P_PRO}">Espace garages et pros →</a></p></div>
 </div>
 <div class="legal">© Perf&amp;Diag, Ajaccio · <a href="{P_ML}">Mentions légales et confidentialité</a> · Les marques citées appartiennent à leurs propriétaires et sont mentionnées à titre de compatibilité.</div>
@@ -371,8 +373,9 @@ def page_contact():
 <li>{ico("clock")}<p style="margin:0">{HOURS_TXT}<span>Sur rendez-vous uniquement</span></p></li>
 <li>{ico("mail")}<p style="margin:0"><a href="mailto:{EMAIL}">{EMAIL}</a></p></li>
 <li>{ico("phone")}<p style="margin:0"><a href="{TEL}">{PHONE_DISPLAY}</a><span>Appel ou <a href="{WA}" target="_blank" rel="noopener" style="color:var(--red2)">WhatsApp</a></span></p></li>
-<li>{ico("chip")}<p style="margin:0"><a href="{INSTAGRAM}" target="_blank" rel="noopener">@perfndiag</a><span>Instagram et TikTok, contact en message privé</span></p></li>
+<li>{ico("chip")}<p style="margin:0"><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @perfndiag</a><br><a href="{TIKTOK}" target="_blank" rel="noopener">TikTok @perndiag</a><span>Contact en message privé</span></p></li>
 </ul>
+<a class="btn o avis" href="{GOOGLE_AVIS}" target="_blank" rel="noopener">{ico("star")}Laisser un avis Google</a>
 <p class="foot">{ico("shield")}Je me déplace jusqu'à votre véhicule dans toute la Corse-du-Sud.</p>
 </div>
 <div>
