@@ -184,7 +184,7 @@ def page_index():
 <section class="hero"><div class="wrap">
 <div class="hgrid"><div class="htxt">
 <span class="badge">{ico("pin")}Électronique et performance à Ajaccio</span>
-<h1>Libérez le potentiel de votre <em>moteur</em></h1>
+<h1>Libérez le potentiel de votre <em>moteur</em> à Ajaccio</h1>
 <p class="lead"><b style="color:#fff">Voyant allumé ? Clé perdue ? Perte de puissance ?</b> Perf&amp;Diag a la solution : reprogrammation, antipollution, diagnostic, calculateurs et clés. Matériel de pointe, intervention rapide, devis gratuit.</p>
 <div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div>
 </div><div class="hart"><img src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></div></div>
@@ -300,7 +300,7 @@ def page_elec():
            ("Faites-vous les doubles de clé à Ajaccio ?","Oui : double de clé, clé de secours et perte totale de clés, sur place en Corse-du-Sud. Prévoyez la carte grise et une pièce d'identité.")]
     return head(P_ELEC,"Diagnostic électronique, calculateurs, codage et clés à Ajaccio | Perf&Diag",
        "Diagnostic électronique toutes marques à Ajaccio : clonage de calculateurs BSI, BCM, ECU, EZS, réparation calculateur airbag, codage et télécodage, activation d'options, double de clé et antidémarrage. Intervention mobile en Corse-du-Sud.",[faq_ld(faq),crumbs_ld(P_ELEC,"Électronique")]) + page_hero(
-       P_ELEC,"Électronique","Ingénierie et systèmes embarqués","Expertise <em>électronique</em> automobile",
+       P_ELEC,"Électronique","Ingénierie et systèmes embarqués","Expertise <em>électronique</em> automobile à Ajaccio",
        "Diagnostic constructeur, calculateurs, codage et clés : tout ce qui touche à l'électronique de votre véhicule, toutes marques, à Ajaccio et en Corse-du-Sud.") + f'''
 <section class="band"><div class="wrap"><div class="grid2">{cards}</div></div></section>
 <section class="band alt"><div class="wrap">{head_c("Compatibilité","Marques prises en <em>charge</em>","Liste non exhaustive : demandez pour votre modèle.")}<ul class="brands" style="justify-content:center;margin-top:32px">{"".join(f"<li>{b}</li>" for b in brands)}</ul></div></section>
