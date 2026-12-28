@@ -68,7 +68,7 @@ CITIES = ["Ajaccio","Porticcio","Bastelicaccia","Alata","Afa","Appietto","Sarrol
 BUSINESS = {
  "@context":"https://schema.org","@type":"AutoRepair","@id":SITE_URL+"/#entreprise",
  "name":"Perf&Diag","url":SITE_URL+"/","telephone":PHONE_INTL,"email":EMAIL,
- "image":SITE_URL+"/og.png","logo":SITE_URL+"/img/logo-perfdiag.webp",
+ "image":SITE_URL+"/og.png","logo":SITE_URL+"/img/perfdiag-ajaccio.jpg",
  "description":"Reprogrammation moteur, solutions AdBlue, FAP et EGR, diagnostic électronique, clonage de calculateurs, codage et clés de voiture à Ajaccio et en Corse-du-Sud.",
  "address":{"@type":"PostalAddress","addressLocality":"Ajaccio","addressRegion":"Corse-du-Sud","addressCountry":"FR"},
  "openingHours":HOURS_LD,
@@ -187,7 +187,7 @@ def page_index():
 <h1>Libérez le potentiel de votre <em>moteur</em> à&nbsp;Ajaccio</h1>
 <p class="lead"><b style="color:#fff">Voyant allumé ? Clé perdue ? Perte de puissance ?</b> Perf&amp;Diag a la solution : reprogrammation, antipollution, diagnostic, calculateurs et clés. Matériel de pointe, intervention rapide, devis gratuit.</p>
 <div class="btns"><a class="btn p" href="{TEL}">{ico("phone")}Appeler</a><a class="btn wa" href="{WA}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div>
-</div><div class="hart"><img src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></div></div>
+</div><div class="hart"><picture style="display:contents"><source srcset="img/logo-perfdiag.webp" type="image/webp" width="720" height="592"><img src="img/perfdiag-ajaccio.jpg" width="1200" height="1200" alt="Logo Perf&amp;Diag, électronique automobile" fetchpriority="high"></picture></div></div>
 <div class="picker" id="picker" role="group" aria-labelledby="pk-t">
 <h2 id="pk-t">{ico("car")}Indiquez votre véhicule</h2>
 <p>Indiquez votre véhicule, on vous répond sur WhatsApp avec les prestations possibles et un devis gratuit.</p>
@@ -397,7 +397,7 @@ def page_contact():
 <nav class="crumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › Rendez-vous</nav>
 <div class="cbox" id="devis">
 <div class="side">
-<img class="clogo" src="img/logo-perfdiag.webp" width="720" height="592" alt="Logo Perf&amp;Diag" loading="lazy">
+<picture style="display:contents"><source srcset="img/logo-perfdiag.webp" type="image/webp" width="720" height="592"><img class="clogo" src="img/perfdiag-ajaccio.jpg" width="1200" height="1200" alt="Logo Perf&amp;Diag" loading="lazy"></picture>
 <p style="color:var(--mute);margin-top:12px">Votre centre technique de confiance en Corse.</p>
 <ul class="cinfo">
 <li>{ico("pin")}<p style="margin:0"><b>Intervention mobile</b><span>Ajaccio et toute la Corse-du-Sud, à domicile ou sur rendez-vous</span></p></li>
