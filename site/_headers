@@ -12,3 +12,11 @@
   Cache-Control: public, max-age=0, must-revalidate
 /*.js
   Cache-Control: public, max-age=0, must-revalidate
+
+# Logos à fond transparent : illisibles sur le fond blanc de Google Images
+/img/logo-perfdiag.webp
+  X-Robots-Tag: noindex
+/img/logo-texte.webp
+  X-Robots-Tag: noindex
+/img/logo-icon.webp
+  X-Robots-Tag: noindex
