@@ -242,8 +242,7 @@ def page_index():
 
 def page_perf():
     faq = [("La reprogrammation est-elle réversible ?","Oui. Le fichier d'origine de votre calculateur est lu et sauvegardé avant toute modification : on peut remettre le véhicule d'origine à tout moment."),
-           ("La reprogrammation abîme-t-elle le moteur ?","Le fichier est adapté à votre moteur en restant dans les tolérances mécaniques. Un diagnostic complet est fait avant, pour ne pas reprogrammer un moteur qui a déjà un défaut."),
-           ("Faut-il prévenir son assurance ?","Oui. Toute modification de puissance doit être déclarée à votre assureur. Perf&Diag vous remet le détail de l'intervention.")]
+           ("La reprogrammation abîme-t-elle le moteur ?","Le fichier est adapté à votre moteur en restant dans les tolérances mécaniques. Un diagnostic complet est fait avant, pour ne pas reprogrammer un moteur qui a déjà un défaut.")]
     steps = [("save","Analyse et sauvegarde","Connexion à la prise diagnostic (OBD) ou directement au calculateur, lecture et sauvegarde de la cartographie d'origine pour un retour à l'origine possible à tout moment."),
              ("sliders","Optimisation sur mesure","Ajustement des paramètres de votre fichier d'origine (pression de turbo, injection, avance) spécifiquement pour votre moteur, de manière fiable et précise."),
              ("fuel","Agrément et économie","Plus de couple à bas régime, des reprises plus franches et des dépassements plus sûrs. En conduite souple, la consommation peut aussi baisser sur les moteurs diesel (éco-tuning).")]
@@ -255,7 +254,7 @@ def page_perf():
 <section class="band"><div class="wrap">{head_c("La méthode","Qu'est-ce que la <em>reprogrammation</em> ?")}<div class="grid3" style="margin-top:44px">{cards}</div></div></section>
 <section class="band alt"><div class="wrap grid2">
 <div class="rv"><span class="kick">Pour qui ?</span><h2>Diesel, essence, <em>utilitaires</em></h2><ul class="ticks"><li>Citadines, berlines, SUV et 4x4</li><li>Utilitaires et véhicules de travail chargés</li><li>Camping-cars et véhicules tractant une remorque</li><li>Toutes marques : Peugeot, Renault, Volkswagen, Audi, BMW, Mercedes, Fiat, Ford…</li></ul></div>
-<div class="card rv"><h3>Avant toute reprogrammation</h3><ul class="ticks"><li>Diagnostic complet et lecture des défauts</li><li>Contrôle de l'état du moteur et de l'antipollution</li><li>Sauvegarde du fichier d'origine</li><li>Essai routier après intervention</li></ul><p class="fix"><b>Bon à savoir :</b> une modification de puissance doit être déclarée à votre assureur.</p></div>
+<div class="card rv"><h3>Avant toute reprogrammation</h3><ul class="ticks"><li>Diagnostic complet et lecture des défauts</li><li>Contrôle de l'état du moteur et de l'antipollution</li><li>Sauvegarde du fichier d'origine</li><li>Essai routier après intervention</li></ul></div>
 </div></section>
 <section class="band"><div class="wrap" style="max-width:900px">{head_c("FAQ","Reprogrammation : vos <em>questions</em>")}<div style="margin-top:36px">{faq_html(faq)}</div></div></section>
 {cta("Votre moteur peut-il être optimisé ?","Indiquez la marque, le modèle et la motorisation : je vous réponds avec ce qui est possible et un devis.")}
